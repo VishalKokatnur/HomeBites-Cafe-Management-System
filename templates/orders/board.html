@@ -1,0 +1,23 @@
+{% extends "staff_base.html" %}{% load static %}{% block title %}Orders{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <h3 class="m-0">Orders</h3>
+  <div class="d-flex align-items-center gap-2">
+    <small class="text-muted">Auto-refresh · last <span id="last-refresh">–</span></small>
+    <button id="refresh-btn" class="btn btn-outline-dark">⟳ Refresh</button>
+  </div>
+</div>
+
+<ul class="nav nav-pills mb-3">
+  {% for key, label in filters.items %}
+  <li class="nav-item">
+    <a class="nav-link {% if key == filter %}active{% endif %}"
+       style="{% if key == filter %}background:var(--brown){% else %}color:var(--brown){% endif %}"
+       href="?f={{ key }}">{{ label }}</a>
+  </li>
+  {% endfor %}
+</ul>
+
+<div id="orders-box" data-url="{% url 'orders:cards' %}">{% include "orders/_cards.html" %}</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/orders.js' %}"></script>{% endblock %}

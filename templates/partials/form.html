@@ -1,0 +1,16 @@
+{% extends "staff_base.html" %}{% block content %}
+<h3 class="mb-3">{{ title }}</h3>
+<div class="card p-3" style="max-width:640px">
+<form method="post" enctype="multipart/form-data">{% csrf_token %}
+  {% for f in form %}
+    <div class="mb-3 {% if f.field.widget.input_type == 'checkbox' %}form-check{% endif %}">
+      {% if f.field.widget.input_type == 'checkbox' %}{{ f }} <label class="form-check-label" for="{{ f.id_for_label }}">{{ f.label }}</label>
+      {% else %}<label class="form-label fw-semibold" for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}{% endif %}
+      {% if f.help_text %}<div class="form-text">{{ f.help_text }}</div>{% endif %}
+      {% for e in f.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+    </div>
+  {% endfor %}
+  {% for e in form.non_field_errors %}<div class="text-danger">{{ e }}</div>{% endfor %}
+  <button class="btn btn-cafe btn-lg-touch px-4">Save</button>
+  <a class="btn btn-outline-secondary btn-lg-touch" href="{% url back %}">Cancel</a>
+</form></div>{% endblock %}

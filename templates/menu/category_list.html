@@ -1,0 +1,10 @@
+{% extends "staff_base.html" %}{% block content %}
+<div class="d-flex justify-content-between mb-3"><h3>Categories</h3>
+  <div><a class="btn btn-outline-dark" href="{% url 'menu:list' %}">← Menu</a>
+  <a class="btn btn-cafe" href="{% url 'menu:category_add' %}">+ Add category</a></div></div>
+<div class="card"><table class="table mb-0">{% for c in categories %}
+<tr><td><b>{{ c.name }}</b><div class="small text-muted">{{ c.description }}</div></td>
+<td>Order {{ c.sort_order }}</td>
+<td class="text-end"><a class="btn btn-sm btn-outline-dark" href="{% url 'menu:category_edit' c.pk %}">Edit</a></td></tr>
+{% empty %}<tr><td class="text-muted">No categories yet.</td></tr>{% endfor %}</table></div>
+{% endblock %}

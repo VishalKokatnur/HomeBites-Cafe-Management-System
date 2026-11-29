@@ -1,0 +1,39 @@
+{% extends "staff_base.html" %}{% load static %}{% block title %}Billing{% endblock %}
+{% block content %}
+{% include "billing/_tabs.html" with tab="pos" %}
+<div id="pos-root" data-url="{% url 'billing:pos_create' %}" data-tax="{{ tax_percent }}" class="row g-3">
+  <div class="col-lg-7">
+    <input id="pos-search" class="form-control form-control-lg mb-2" placeholder="Search item…">
+    <div class="d-flex flex-wrap gap-2 mb-3">
+      <button data-cat="all" class="btn btn-outline-dark active">All</button>
+      {% for c in categories %}<button data-cat="{{ c.pk }}" class="btn btn-outline-dark">{{ c.name }}</button>{% endfor %}
+    </div>
+    <div id="pos-grid" class="row g-2"></div>
+  </div>
+  <div class="col-lg-5"><div class="card p-3 pos-cart">
+    <label class="fw-semibold">Table</label>
+    <select id="pos-table" class="form-select form-select-lg mb-2">
+      <option value="">Takeaway / no table</option>
+      {% for t in tables %}<option value="{{ t.pk }}">Table {{ t.table_number }}</option>{% endfor %}
+    </select>
+    <div id="pos-cart" class="mb-2" style="max-height:38vh;overflow:auto"></div>
+    <div class="d-flex justify-content-between"><span>Subtotal</span><span id="pos-sub"></span></div>
+    <div class="d-flex justify-content-between" id="pos-tax-row"><span>{{ cafe.tax_label }} ({{ cafe.tax_percent }}%)</span><span id="pos-tax"></span></div>
+    <div class="d-flex justify-content-between fs-3 fw-bold border-top mt-1 pt-1"><span>Total</span><span id="pos-total"></span></div>
+    <div class="btn-group w-100 my-2">
+      <input type="radio" class="btn-check" name="method" id="m-cash" value="cash" checked><label class="btn btn-outline-dark btn-lg-touch pt-3" for="m-cash">Cash</label>
+      <input type="radio" class="btn-check" name="method" id="m-upi" value="upi"><label class="btn btn-outline-dark btn-lg-touch pt-3" for="m-upi">UPI</label>
+    </div>
+    <input id="pos-ref" class="form-control mb-2" placeholder="UPI reference / note (optional)">
+    <div class="form-check mb-2">
+      <input class="form-check-input" type="checkbox" id="pos-paid" checked>
+        <label class="form-check-label" for="pos-paid" id="pos-paid-label">Payment received</label>
+    </div>
+    <div id="pos-error" class="alert alert-danger d-none py-2"></div>
+    <button id="pos-go" class="btn btn-cafe btn-lg-touch w-100">Generate Bill</button>
+    <button id="pos-clear" class="btn btn-link text-danger mt-1">Clear</button>
+  </div></div>
+</div>
+{{ items_json|json_script:"pos-items" }}
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/pos.js' %}"></script>{% endblock %}

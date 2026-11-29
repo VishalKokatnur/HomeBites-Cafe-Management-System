@@ -1,0 +1,5 @@
+<ul class="nav nav-pills mb-3">
+  <li class="nav-item"><a class="nav-link {% if tab == 'pos' %}active{% endif %}" style="{% if tab == 'pos' %}background:var(--brown){% else %}color:var(--brown){% endif %}" href="{% url 'billing:pos' %}">New Bill</a></li>
+  <li class="nav-item"><a class="nav-link {% if tab == 'open' %}active{% endif %}" style="{% if tab == 'open' %}background:var(--brown){% else %}color:var(--brown){% endif %}" href="{% url 'billing:open' %}">Unpaid Bills</a></li>
+  <li class="nav-item"><a class="nav-link {% if tab == 'history' %}active{% endif %}" style="{% if tab == 'history' %}background:var(--brown){% else %}color:var(--brown){% endif %}" href="{% url 'billing:history' %}">Past Bills</a></li>
+</ul>

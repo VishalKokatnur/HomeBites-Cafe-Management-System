@@ -1,0 +1,89 @@
+{% extends "base.html" %}{% block bodyclass %}customer{% endblock %}{% block title %}Order placed{% endblock %}
+{% block body %}
+<div class="c-head"><h1>☕ {{ cafe.cafe_name }}</h1><small>Table {{ table.table_number }}</small></div>
+<div class="c-wrap"><div class="card p-3 mt-3 text-center">
+  <div style="font-size:3rem">✅</div><h4>Order placed!</h4>
+  <div class="fs-5">Order No: <b>#{{ order.order_number }}</b></div>
+  <div class="my-2">Status: <span id="st" class="badge badge-{{ order.status }} fs-6">{{ order.get_status_display }}</span></div>
+  <table class="table table-sm text-start">
+    {% for i in order.items.all %}<tr><td>{{ i.quantity }} × {{ i.item_name_snapshot }}</td><td class="text-end">₹{{ i.total_price|floatformat:"-2" }}</td></tr>{% endfor %}
+    {% if order.tax_amount %}<tr><td>{{ cafe.tax_label }}</td><td class="text-end">₹{{ order.tax_amount|floatformat:"-2" }}</td></tr>{% endif %}
+    <tr class="fw-bold"><td>Total</td><td class="text-end">₹{{ order.total_amount|floatformat:"-2" }}</td></tr>
+  </table>
+
+  <div id="paid-box" class="alert alert-success {% if not order.is_paid %}d-none{% endif %}">✅ Payment received. Thank you!</div>
+
+  {% if upi_qs %}
+  <div id="pay-box" class="p-3 border rounded" style="background:var(--cream)">
+    <div class="fw-bold fs-5">Pay ₹{{ order.total_amount|floatformat:"-2" }} with UPI</div>
+
+    <!-- Android and other phones: the phone shows its own list of UPI apps -->
+    <div id="pay-android">
+      <a class="btn btn-success btn-lg-touch w-100 my-2" href="upi://pay?{{ upi_qs }}">Pay with UPI app</a>
+    </div>
+
+    <!-- iPhone: WhatsApp grabs the generic link, so each app gets its own button -->
+    <div id="pay-ios" class="d-none">
+      <div class="small fw-semibold my-2">Choose your UPI app</div>
+      <a class="btn btn-success btn-lg-touch w-100 mb-2" href="phonepe://pay?{{ upi_qs }}">PhonePe</a>
+      <a class="btn btn-success btn-lg-touch w-100 mb-2" href="gpay://upi/pay?{{ upi_qs }}">Google Pay</a>
+      <a class="btn btn-success btn-lg-touch w-100 mb-2" href="paytmmp://pay?{{ upi_qs }}">Paytm</a>
+    </div>
+
+    <div class="small text-muted">The amount is filled in for you. If a button does nothing, open “Other ways to pay”.</div>
+    <details class="mt-2 text-start">
+      <summary class="small fw-semibold">Other ways to pay</summary>
+      <div class="text-center mt-2">
+        <img src="{% url 'customer:pay_qr' token order.pk %}" alt="UPI QR" class="img-fluid" style="max-width:200px">
+        <div class="small text-muted">Scan this from another phone</div>
+        <div class="mt-2">UPI ID: <b id="upi-id">{{ cafe.upi_id }}</b>
+          <button type="button" class="btn btn-sm btn-outline-dark ms-1" id="copy-upi">Copy</button></div>
+        <div class="small text-muted">Please write <b>Order {{ order.order_number }}</b> in the payment note.</div>
+      </div>
+    </details>
+    <div class="small mt-2">Or pay cash at the counter.</div>
+    <div class="small text-muted">Your payment is marked received once our staff confirm it.</div>
+  </div>
+  {% elif not order.is_paid and order.status != 'cancelled' %}
+  <div class="text-muted small">Please pay at the counter (Cash or UPI). Payment is confirmed by our staff.</div>
+  {% endif %}
+
+  <a class="btn btn-cafe mt-3" href="{% url 'customer:menu' token %}">Order more</a>
+</div></div>
+<script>
+(function () {
+  // iPhone / iPad: show one button per UPI app instead of the generic one
+  if (/iPhone|iPad|iPod/.test(navigator.userAgent)) {
+    const a = document.getElementById('pay-android'), i = document.getElementById('pay-ios');
+    if (a && i) { a.classList.add('d-none'); i.classList.remove('d-none'); }
+  }
+
+  const el = document.getElementById('st');
+  const cls = {new:'badge-new', accepted:'badge-accepted', preparing:'badge-preparing',
+               ready:'badge-ready', completed:'badge-completed', cancelled:'badge-cancelled'};
+  async function poll() {
+    try {
+      const r = await fetch("{% url 'customer:order_status' token order.pk %}");
+      if (!r.ok) return;
+      const d = await r.json();
+      el.textContent = d.label;
+      el.className = 'badge fs-6 ' + cls[d.status];
+      const box = document.getElementById('pay-box');
+      if (d.paid) {
+        document.getElementById('paid-box').classList.remove('d-none');
+        if (box) box.remove();
+      } else if (d.status === 'cancelled' && box) {
+        box.remove();
+      }
+    } catch (e) {}
+  }
+  setInterval(poll, 10000);
+
+  const copy = document.getElementById('copy-upi');
+  if (copy) copy.onclick = async function () {
+    try { await navigator.clipboard.writeText(document.getElementById('upi-id').textContent); this.textContent = 'Copied'; }
+    catch (e) { this.textContent = 'Select and copy'; }
+  };
+})();
+</script>
+{% endblock %}

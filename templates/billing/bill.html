@@ -1,0 +1,77 @@
+{% extends "staff_base.html" %}{% block title %}Bill #{{ order.order_number }}{% endblock %}
+{% block content %}
+<div class="no-print mb-3"><a href="{% url 'billing:pos' %}" class="btn btn-outline-dark">← Billing</a></div>
+<div class="row g-4 justify-content-center">
+  <div class="col-lg-5"><div class="bill">
+    <h4>{{ cafe.cafe_name|upper }}</h4>
+    {% if cafe.address %}<div class="c">{{ cafe.address }}</div>{% endif %}
+    {% if cafe.phone %}<div class="c">Ph: {{ cafe.phone }}</div>{% endif %}
+    {% if cafe.gstin %}<div class="c">GSTIN: {{ cafe.gstin }}</div>{% endif %}
+    <hr>
+    Order No: {{ order.order_number }}<br>
+    Table: {% if order.table %}{{ order.table.table_number|stringformat:"02d" }}{% else %}Takeaway{% endif %}<br>
+    {{ order.created_at|date:"d M Y, h:i A" }}
+    <hr>
+    <table>
+      {% for i in order.items.all %}<tr><td>{{ i.item_name_snapshot }}</td><td class="r">{{ i.quantity }} × {{ i.price_snapshot|floatformat:"-2" }}</td><td class="r">{{ i.total_price|floatformat:"-2" }}</td></tr>{% endfor %}
+    </table>
+    <hr>
+    {% if order.tax_amount %}
+    <table>
+      <tr><td>Subtotal</td><td class="r">₹{{ order.subtotal|floatformat:"-2" }}</td></tr>
+      <tr><td>{{ cafe.tax_label }}</td><td class="r">₹{{ order.tax_amount|floatformat:"-2" }}</td></tr>
+    </table>
+    {% endif %}
+    <table><tr><td><b>TOTAL</b></td><td class="r"><b>₹{{ order.total_amount|floatformat:"-2" }}</b></td></tr></table>
+    <hr>
+    {% if payment %}Payment: {{ payment.get_payment_method_display }}<br><b>Status: PAID</b>
+    {% elif order.status == 'cancelled' %}<b>CANCELLED</b>
+    {% else %}<b>Status: UNPAID</b>{% endif %}
+    {% if cafe.footer_note %}<hr><div class="c">{{ cafe.footer_note }}</div>{% endif %}
+  </div></div>
+
+  <div class="col-lg-4 no-print">
+    <div class="d-grid gap-2 mb-3">
+      <button class="btn btn-cafe btn-lg-touch" onclick="window.print()">🖨 Print bill</button>
+      <a class="btn btn-outline-dark" target="_blank" href="{% url 'billing:pdf' order.pk %}">Download / open PDF</a>
+    </div>
+    {% if not payment and order.status != 'cancelled' %}
+    <div class="card p-3">
+      <h5>Record payment · ₹{{ order.total_amount|floatformat:"-2" }}</h5>
+      <form method="post" action="{% url 'billing:pay' order.pk %}">{% csrf_token %}
+        <div class="btn-group w-100 mb-2">
+          <input type="radio" class="btn-check" name="method" id="c" value="cash" {% if request.GET.method != 'upi' %}checked{% endif %}><label class="btn btn-outline-dark btn-lg-touch pt-3" for="c">Cash</label>
+          <input type="radio" class="btn-check" name="method" id="u" value="upi" {% if request.GET.method == 'upi' %}checked{% endif %}><label class="btn btn-outline-dark btn-lg-touch pt-3" for="u">UPI</label>
+        </div>
+
+        <div id="upi-box" class="text-center mb-2" style="display:none">
+          {% if cafe.upi_id %}
+            <img src="{% url 'billing:upi_qr' order.pk %}" alt="UPI QR" class="img-fluid" style="max-width:240px">
+            <div class="fw-bold fs-5">Scan to pay ₹{{ order.total_amount|floatformat:"-2" }}</div>
+            <div class="small text-muted">{{ cafe.upi_id }} · PhonePe, Google Pay, Paytm</div>
+          {% else %}
+            <div class="alert alert-warning small">Add your UPI ID in <b>Settings</b> to show a payment QR here.</div>
+          {% endif %}
+        </div>
+
+        <input name="reference" class="form-control mb-2" placeholder="UPI reference (optional)">
+        <div class="small text-muted mb-2">For UPI, press the green button only after the money shows in your UPI app.</div>
+        <button class="btn btn-success btn-lg-touch w-100">Mark as Paid</button>
+      </form>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+  // show the UPI QR only while UPI is selected
+  const box = document.getElementById('upi-box');
+  function sync() {
+    const u = document.getElementById('u');
+    if (box && u) box.style.display = u.checked ? '' : 'none';
+  }
+  document.querySelectorAll('input[name=method]').forEach(r => r.addEventListener('change', sync));
+  sync();
+</script>
+{% endblock %}

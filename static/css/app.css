@@ -1,0 +1,121 @@
+/* ---- colours: light is the default, dark is switched on from the sidebar ---- */
+:root{
+  --cream:#FFF8EC;--cream2:#F6EAD3;--brown:#6F4E37;--dark:#3E2723;--accent:#C8963E;
+  --bg:#FFF8EC;--surface:#fff;--text:#3E2723;--muted:#7a6657;--border:#F6EAD3;--hover:#F6EAD3;
+  --link:#6F4E37;--side:#301511;--brown-hover:#3E2723;
+}
+[data-bs-theme=dark]{
+  --bg:#18120f;--surface:#241b16;--text:#f1e6d8;--muted:#b3a08f;--border:#3a2e26;--hover:#2f241d;
+  --brown:#8D6748;--link:#D9B48A;--side:#120d0b;--brown-hover:#A27B58;--accent:#D6A34A;
+  --bs-body-bg:#18120f;--bs-body-color:#f1e6d8;--bs-border-color:#3a2e26;
+}
+body{background:var(--bg);color:var(--text)}
+
+/* ---- buttons ---- */
+.btn-cafe{background:var(--brown);color:#fff;border:0}
+.btn-cafe:hover{background:var(--brown-hover);color:#fff}
+.btn-lg-touch{min-height:52px;font-size:1.1rem}
+
+/* ---- staff layout and sidebar ---- */
+.layout{display:flex;min-height:100vh}
+.sidebar{width:220px;background:var(--side);color:#fff;flex-shrink:0;padding:1rem .75rem;display:flex;flex-direction:column}
+.sidebar .brand{font-weight:700;font-size:1.15rem;color:var(--accent);padding:.25rem .75rem 1rem}
+.sidebar a{display:block;color:#EBDCC5;text-decoration:none;padding:.8rem .9rem;border-radius:.5rem;font-size:1.05rem}
+.sidebar a:hover,.sidebar a.active{background:var(--brown);color:#fff}
+.sidebar a i{margin-right:.65rem}
+.sidebar .side-foot{margin-top:auto;padding-top:1rem}
+.sidebar .side-foot .user{font-size:.85rem;color:#BFA98C;padding:.4rem .9rem}
+.sidebar a.small-link,.sidebar .btn.small-link{display:block;font-size:.9rem;padding:.4rem .9rem;color:#BFA98C;text-decoration:none}
+.sidebar a.small-link:hover,.sidebar .btn.small-link:hover,.sidebar a.small-link.active{color:#fff;background:transparent}
+.main{flex:1;padding:1.25rem;min-width:0}
+
+/* ---- dark / light toggle label ---- */
+.when-dark{display:none}
+[data-bs-theme=dark] .when-light{display:none}
+[data-bs-theme=dark] .when-dark{display:inline}
+
+/* ---- cards and dashboard numbers ---- */
+.card{--bs-card-bg:var(--surface);border:1px solid var(--border);background:var(--surface);color:var(--text)}
+.stat{border-left:6px solid var(--accent)}
+.stat .v{font-size:1.8rem;font-weight:700}
+
+/* ---- order status badges and order cards ---- */
+.badge{color:#fff}
+.badge-new{background:#C62828}.badge-accepted{background:#1565C0}.badge-preparing{background:#EF6C00}
+.badge-ready{background:#2E7D32}.badge-completed{background:#546E7A}.badge-cancelled{background:#9E9E9E}
+.order-card{border-left:8px solid #ccc}
+.order-card.status-new{border-left-color:#C62828}
+.order-card.status-accepted{border-left-color:#1565C0}
+.order-card.status-preparing{border-left-color:#EF6C00}
+.order-card.status-ready{border-left-color:#2E7D32}
+.order-card .btn{min-height:46px;font-weight:600}
+
+/* ---- tables page ---- */
+.table-tile{border-radius:.75rem;padding:1rem;text-align:center}
+.table-tile.free{background:#E8F5E9;border:2px solid #81C784}
+.table-tile.busy{background:#FFEBEE;border:2px solid #E57373}
+.table-tile.billing{background:#FFF8E1;border:2px solid #FFCA28}
+.table-tile.off{background:#eee;border:2px dashed #aaa;color:#777}
+[data-bs-theme=dark] .table-tile.free{background:#16301a;border-color:#2E7D32}
+[data-bs-theme=dark] .table-tile.busy{background:#3a1b1b;border-color:#B71C1C}
+[data-bs-theme=dark] .table-tile.billing{background:#3a3010;border-color:#A37F00}
+[data-bs-theme=dark] .table-tile.off{background:#2a2420;border-color:#6a5a4e;color:#9a8c80}
+
+/* ---- printable bill (always black on white, like paper) ---- */
+.bill{background:#fff;color:#000;max-width:340px;margin:0 auto;padding:1rem;font-family:"Courier New",monospace;font-size:14px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.bill h4{text-align:center;margin:0}
+.bill .c{text-align:center}
+.bill hr{border-top:1px dashed #000;opacity:1}
+.bill table{width:100%;--bs-table-color:#000;--bs-table-bg:transparent}
+.bill td{padding:1px 0;color:#000}
+.bill .r{text-align:right}
+
+/* ---- POS billing screen ---- */
+.pos-item{min-height:72px;font-weight:600;white-space:normal}
+.pos-cart{position:sticky;top:1rem}
+
+/* ---- Bootstrap pieces that need help in dark mode ---- */
+[data-bs-theme=dark] .btn-outline-dark{
+  --bs-btn-color:#e8dccd;--bs-btn-border-color:#6a5a4e;
+  --bs-btn-hover-bg:#3a2e26;--bs-btn-hover-color:#fff;--bs-btn-hover-border-color:#8a7666;
+  --bs-btn-active-bg:var(--brown);--bs-btn-active-color:#fff;--bs-btn-active-border-color:var(--brown)}
+[data-bs-theme=dark] .text-bg-dark{background-color:#5a4636!important;color:#fff!important}
+[data-bs-theme=dark] .table-light{--bs-table-bg:#2f241d;--bs-table-color:#f1e6d8;--bs-table-border-color:#3a2e26}
+[data-bs-theme=dark] .nav-pills .nav-link:not(.active){color:var(--link)!important}
+
+/* ---- customer mobile menu (always light, never changes) ---- */
+body.customer{background:#FFF8EC;color:#3E2723}
+.c-head{background:#6F4E37;color:#fff;text-align:center;padding:.9rem .5rem}
+.c-head h1{font-size:1.3rem;margin:0;font-weight:700}
+.c-head small{color:#F2DFC0}
+.c-cats{position:sticky;top:0;z-index:5;background:#FFF8EC;overflow-x:auto;white-space:nowrap;padding:.5rem;border-bottom:1px solid #F6EAD3}
+.c-cats a{display:inline-block;padding:.4rem .9rem;margin-right:.35rem;border-radius:2rem;background:#F6EAD3;color:#3E2723;text-decoration:none;font-weight:600}
+.c-item{display:flex;gap:.75rem;background:#fff;border-radius:.75rem;padding:.6rem;margin-bottom:.6rem;align-items:center;border:1px solid #F6EAD3}
+.c-item img,.c-item .ph{width:68px;height:68px;border-radius:.6rem;object-fit:cover;flex-shrink:0;background:#F6EAD3;display:flex;align-items:center;justify-content:center;font-size:1.8rem}
+.c-item .info{flex:1;min-width:0}
+.c-item .nm{font-weight:600}
+.c-item .pr{color:#6F4E37;font-weight:700}
+.qty{display:flex;align-items:center;gap:.4rem}
+.qty button{width:38px;height:38px;border-radius:50%;border:0;background:var(--brown);color:#fff;font-size:1.3rem;line-height:1}
+.qty span{min-width:1.4rem;text-align:center;font-weight:700}
+.cartbar{position:fixed;left:0;right:0;bottom:0;background:#3E2723;color:#fff;padding:.8rem 1rem;display:none;z-index:10}
+.cartbar.show{display:flex;justify-content:space-between;align-items:center}
+.c-wrap{max-width:640px;margin:0 auto;padding:.75rem .75rem 6rem}
+
+/* ---- small screens ---- */
+@media(max-width:768px){
+  .layout{flex-direction:column}
+  .sidebar{width:100%;flex-direction:row;flex-wrap:wrap;gap:.25rem;padding:.5rem}
+  .sidebar .brand,.sidebar .user{display:none}
+  .sidebar a{padding:.55rem .75rem;font-size:.95rem}
+  .sidebar .side-foot{display:flex;flex-wrap:wrap;gap:.25rem;margin-top:0;padding-top:0}
+  .pos-cart{position:static}
+}
+
+/* ---- printing (bills always print light) ---- */
+@media print{
+  .sidebar,.no-print,.alert{display:none!important}
+  html,body{background:#fff!important;color:#000!important}
+  .main{padding:0}
+  .bill{box-shadow:none;max-width:80mm;margin:0}
+}

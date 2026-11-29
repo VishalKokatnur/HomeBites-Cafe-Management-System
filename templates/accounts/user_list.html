@@ -1,0 +1,38 @@
+{% extends "staff_base.html" %}{% block title %}Staff users{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <h3 class="m-0">Staff users</h3>
+  <a class="btn btn-cafe" href="{% url 'accounts:user_add' %}">+ Add staff user</a>
+</div>
+
+<div class="alert alert-light border small">
+  <b>Admin</b> can use everything: Dashboard, Menu, QR ordering, Billing, Sales, Settings and Users.
+  <b>Cashier</b> can use Dashboard, QR ordering and Billing only.
+</div>
+
+<div class="card"><div class="table-responsive"><table class="table align-middle mb-0">
+  <thead><tr class="small text-uppercase text-muted">
+    <th>Name</th><th>Role</th><th>Status</th><th>Last login</th><th class="text-end">Manage</th>
+  </tr></thead>
+  {% for u in users %}
+  <tr class="{% if not u.is_active %}text-muted{% endif %}">
+    <td><b>{{ u.get_full_name|default:u.username }}</b>
+      <div class="small text-muted">@{{ u.username }}{% if u.pk == user.pk %} · you{% endif %}</div></td>
+    <td><span class="badge {% if u.role == 'admin' %}text-bg-dark{% else %}text-bg-secondary{% endif %}">{{ u.get_role_display }}</span></td>
+    <td>{% if u.is_active %}<span class="text-success fw-semibold">Active</span>{% else %}<span class="text-danger">Inactive</span>{% endif %}</td>
+    <td class="small">{{ u.last_login|date:"d M, h:i A"|default:"Never" }}</td>
+    <td class="text-end text-nowrap">
+      <a class="btn btn-sm btn-outline-dark" href="{% url 'accounts:user_edit' u.pk %}">Edit</a>
+      <a class="btn btn-sm btn-outline-dark" href="{% url 'accounts:user_password' u.pk %}">Password</a>
+      {% if u.pk != user.pk %}
+      <form class="d-inline" method="post" action="{% url 'accounts:user_toggle' u.pk %}"
+            onsubmit="return confirm('{% if u.is_active %}Deactivate {{ u.username }}? They will not be able to log in.{% else %}Activate {{ u.username }}?{% endif %}')">
+        {% csrf_token %}
+        <button class="btn btn-sm {% if u.is_active %}btn-outline-danger{% else %}btn-outline-success{% endif %}">{% if u.is_active %}Deactivate{% else %}Activate{% endif %}</button>
+      </form>
+      {% endif %}
+    </td>
+  </tr>
+  {% endfor %}
+</table></div></div>
+{% endblock %}

@@ -1,0 +1,109 @@
+:root{--cream:#FFF8EC;--cream2:#F6EAD3;--brown:#6F4E37;--dark:#3E2723;--accent:#C8963E}
+body{background:var(--cream);color:var(--dark)}
+
+/* ---- buttons ---- */
+.btn-cafe{background:var(--brown);color:#fff;border:0}
+.btn-cafe:hover{background:var(--dark);color:#fff}
+.btn-lg-touch{min-height:52px;font-size:1.1rem}
+
+/* ---- staff layout and sidebar ---- */
+.layout{display:flex;min-height:100vh}
+.sidebar{width:220px;background:var(--dark);color:#fff;flex-shrink:0;padding:1rem .75rem;display:flex;flex-direction:column}
+.sidebar .brand{font-weight:700;font-size:1.15rem;color:var(--accent);padding:.25rem .75rem 1rem}
+.sidebar a{display:block;color:#EBDCC5;text-decoration:none;padding:.8rem .9rem;border-radius:.5rem;font-size:1.05rem}
+.sidebar a:hover,.sidebar a.active{background:var(--brown);color:#fff}
+.sidebar a i{margin-right:.65rem}
+.sidebar .side-foot{margin-top:auto;padding-top:1rem}
+.sidebar .side-foot .user{font-size:.85rem;color:#BFA98C;padding:.4rem .9rem}
+.sidebar a.small-link,.sidebar .btn.small-link{display:block;font-size:.9rem;padding:.4rem .9rem;color:#BFA98C;text-decoration:none}
+.sidebar a.small-link:hover,.sidebar .btn.small-link:hover,.sidebar a.small-link.active{color:#fff;background:transparent}
+.main{flex:1;padding:1.25rem;min-width:0}
+
+/* ---- cards and dashboard numbers ---- */
+.card{border:1px solid var(--cream2);background:#fff}
+.stat{border-left:6px solid var(--accent)}
+.stat .v{font-size:1.8rem;font-weight:700}
+
+/* ---- order status badges and order cards ---- */
+.badge{color:#fff}
+.badge-new{background:#C62828}.badge-accepted{background:#1565C0}.badge-preparing{background:#EF6C00}
+.badge-ready{background:#2E7D32}.badge-completed{background:#546E7A}.badge-cancelled{background:#9E9E9E}
+.order-card{border-left:8px solid #ccc}
+.order-card.status-new{border-left-color:#C62828}
+.order-card.status-accepted{border-left-color:#1565C0}
+.order-card.status-preparing{border-left-color:#EF6C00}
+.order-card.status-ready{border-left-color:#2E7D32}
+.order-card .btn{min-height:46px;font-weight:600}
+
+/* ---- tables page ---- */
+.table-tile{border-radius:.75rem;padding:1rem;text-align:center}
+.table-tile.free{background:#E8F5E9;border:2px solid #81C784}
+.table-tile.busy{background:#FFEBEE;border:2px solid #E57373}
+.table-tile.billing{background:#FFF8E1;border:2px solid #FFCA28}
+.table-tile.off{background:#eee;border:2px dashed #aaa;color:#777}
+
+/* ---- printable bill ---- */
+.bill{background:#fff;max-width:340px;margin:0 auto;padding:1rem;font-family:"Courier New",monospace;font-size:14px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.bill h4{text-align:center;margin:0}
+.bill .c{text-align:center}
+.bill hr{border-top:1px dashed #000;opacity:1}
+.bill table{width:100%}
+.bill td{padding:1px 0}
+.bill .r{text-align:right}
+
+/* ---- POS billing screen ---- */
+.pos-item{min-height:72px;font-weight:600;white-space:normal}
+.pos-cart{position:sticky;top:1rem}
+
+/* ---- customer mobile menu ---- */
+body.customer{background:var(--cream)}
+.c-head{background:var(--brown);color:#fff;text-align:center;padding:.9rem .5rem}
+.c-head h1{font-size:1.3rem;margin:0;font-weight:700}
+.c-head small{color:#F2DFC0}
+.c-cats{position:sticky;top:0;z-index:5;background:var(--cream);overflow-x:auto;white-space:nowrap;padding:.5rem;border-bottom:1px solid var(--cream2)}
+.c-cats a{display:inline-block;padding:.4rem .9rem;margin-right:.35rem;border-radius:2rem;background:var(--cream2);color:var(--dark);text-decoration:none;font-weight:600}
+.c-item{display:flex;gap:.75rem;background:#fff;border-radius:.75rem;padding:.6rem;margin-bottom:.6rem;align-items:center;border:1px solid var(--cream2)}
+.c-item img,.c-item .ph{width:68px;height:68px;border-radius:.6rem;object-fit:cover;flex-shrink:0;background:var(--cream2);display:flex;align-items:center;justify-content:center;font-size:1.8rem}
+.c-item .info{flex:1;min-width:0}
+.c-item .nm{font-weight:600}
+.c-item .pr{color:var(--brown);font-weight:700}
+.qty{display:flex;align-items:center;gap:.4rem}
+.qty button{width:38px;height:38px;border-radius:50%;border:0;background:var(--brown);color:#fff;font-size:1.3rem;line-height:1}
+.qty span{min-width:1.4rem;text-align:center;font-weight:700}
+.cartbar{position:fixed;left:0;right:0;bottom:0;background:var(--dark);color:#fff;padding:.8rem 1rem;display:none;z-index:10}
+.cartbar.show{display:flex;justify-content:space-between;align-items:center}
+.c-wrap{max-width:640px;margin:0 auto;padding:.75rem .75rem 6rem}
+
+/* ---- black four-screen panel (dashboard home) ---- */
+.screens-panel{background:#111;border:1px solid #333;border-radius:1rem;padding:1.5rem 1.75rem;color:#f2f2f2;display:flex;flex-direction:column;height:calc(100vh - 330px);min-height:380px}
+.screens-panel .panel-title{font-weight:600;font-size:1.25rem;margin-bottom:1rem}
+.tile-grid{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:1rem 2rem}
+.tile-grid .tile:last-child:nth-child(odd){grid-column:1/-1}
+.tile{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;background:transparent;border:1px solid transparent;border-radius:.9rem;padding:1rem 1.5rem;color:#fff;text-decoration:none;transition:background .12s,border-color .12s}
+.tile:hover{background:#1d1d1d;border-color:#444;color:#fff}
+.tile i{font-size:2.6rem;line-height:1;color:#fff;margin-bottom:.8rem}
+.tile .t{font-weight:700;font-size:1.7rem}
+.tile .d{color:#a8a8a8;font-size:1.05rem;margin-top:.2rem}
+
+/* ---- small screens ---- */
+@media(max-width:768px){
+  .layout{flex-direction:column}
+  .sidebar{width:100%;flex-direction:row;flex-wrap:wrap;gap:.25rem;padding:.5rem}
+  .sidebar .brand,.sidebar .user{display:none}
+  .sidebar a{padding:.55rem .75rem;font-size:.95rem}
+  .sidebar .side-foot{display:flex;flex-wrap:wrap;gap:.25rem;margin-top:0;padding-top:0}
+  .pos-cart{position:static}
+  .screens-panel{height:auto;min-height:0}
+  .tile-grid{grid-template-columns:1fr;grid-template-rows:none}
+  .tile{min-height:120px}
+  .tile i{font-size:2.2rem}
+  .tile .t{font-size:1.35rem}
+}
+
+/* ---- printing (bills) ---- */
+@media print{
+  .sidebar,.no-print,.alert{display:none!important}
+  body{background:#fff}
+  .main{padding:0}
+  .bill{box-shadow:none;max-width:80mm;margin:0}
+}

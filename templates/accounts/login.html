@@ -1,0 +1,139 @@
+{% extends "base.html" %}{% block title %}Staff login · {{ cafe.cafe_name }}{% endblock %}
+{% block body %}
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  .lg-wrap{min-height:100vh;display:grid;grid-template-columns:1.15fr 1fr;font-family:'Inter',system-ui,sans-serif}
+  /* left: golden hero */
+  .lg-hero{position:relative;overflow:hidden;padding:36px 56px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;background:linear-gradient(140deg,#FFF8E1 0%,#FFE9A8 55%,#F6CC55 100%);color:#2B2415}
+  .lg-brand{letter-spacing:.34em;font-size:.78rem;font-weight:600;text-transform:uppercase}
+  .lg-hero-body{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .lg-hero h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:clamp(2.3rem,4.2vw,4.1rem);line-height:1.05;letter-spacing:.01em;text-transform:uppercase;margin:0 0 16px}
+  .lg-hero p{max-width:370px;color:#4d4120;font-size:1rem;line-height:1.6;margin:0}
+  .lg-art{width:min(400px,100%);height:auto;flex-shrink:0}
+  .lg-points{list-style:none;margin:0;padding:20px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;border-top:1px solid rgba(43,36,21,.2)}
+  .lg-points span{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.9rem;font-weight:700;color:#A87800;line-height:1}
+  .lg-points b{display:block;margin-top:6px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
+  .lg-points small{display:block;margin-top:4px;color:#5d4f27;font-size:.82rem;line-height:1.45}
+  /* right: white sign-in panel */
+  .lg-panel{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;background:#fff;color:#2B2415}
+  .lg-card{width:100%;max-width:400px}
+  .lg-card h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:2.4rem;margin:0 0 4px}
+  .lg-sub{color:#7a6c45;margin:0 0 26px}
+  .lg-label{display:block;font-size:.82rem;font-weight:600;margin-bottom:6px;color:#4d4120}
+  .lg-field{position:relative;margin-bottom:18px}
+  .lg-field > i.lg-ico{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#B88400;font-size:1.1rem;pointer-events:none}
+  .lg-input{width:100%;height:52px;border:1px solid #E6DAB8;border-radius:12px;padding:0 48px 0 46px;font-size:1rem;background:#FFFDF5;color:#2B2415;outline:none;transition:border-color .15s,box-shadow .15s}
+  .lg-input:focus{border-color:#F2B705;box-shadow:0 0 0 4px rgba(242,183,5,.22);background:#fff}
+  .lg-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;background:transparent;color:#8A6A00;font-size:1.1rem;border-radius:10px;cursor:pointer}
+  .lg-eye:hover{background:#FFF0BF}
+  .lg-btn{width:100%;height:54px;border-radius:12px;font-size:1rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-top:6px}
+  .lg-foot{margin-top:22px;text-align:center;font-size:.85rem;color:#7a6c45}
+  .lg-copy{margin-top:36px;font-size:.78rem;color:#9a8c60}
+  /* dark mode */
+  [data-bs-theme=dark] .lg-hero{background:linear-gradient(140deg,#1c1708 0%,#2a2210 55%,#3b2f0e 100%);color:#f5ecd2}
+  [data-bs-theme=dark] .lg-hero p{color:#cdbf94}
+  [data-bs-theme=dark] .lg-points{border-top-color:rgba(245,236,210,.2)}
+  [data-bs-theme=dark] .lg-points span{color:#F2B705}
+  [data-bs-theme=dark] .lg-points small{color:#b8aa82}
+  [data-bs-theme=dark] .lg-panel{background:#14110a;color:#f5ecd2}
+  [data-bs-theme=dark] .lg-sub,[data-bs-theme=dark] .lg-foot{color:#b8aa82}
+  [data-bs-theme=dark] .lg-label{color:#e6d9b0}
+  [data-bs-theme=dark] .lg-input{background:#1f1a0f;border-color:#3a3218;color:#f5ecd2}
+  [data-bs-theme=dark] .lg-input:focus{background:#241e10;border-color:#E0A800;box-shadow:0 0 0 4px rgba(224,168,0,.25)}
+  [data-bs-theme=dark] .lg-eye{color:#F2B705}
+  [data-bs-theme=dark] .lg-eye:hover{background:#2A2410}
+  [data-bs-theme=dark] .lg-copy{color:#8a7d58}
+  /* phones and small windows */
+  @media(max-width:900px){
+    .lg-wrap{grid-template-columns:1fr}
+    .lg-hero{padding:22px 24px;gap:12px}
+    .lg-hero h1{font-size:2rem;margin-bottom:8px}
+    .lg-hero p{font-size:.92rem}
+    .lg-art{width:150px}
+    .lg-points{display:none}
+    .lg-panel{padding:28px 20px 36px}
+  }
+</style>
+
+<div class="lg-wrap">
+  <section class="lg-hero">
+    <div class="lg-brand">☕ &nbsp;{{ cafe.cafe_name }}</div>
+
+    <div class="lg-hero-body">
+      <div>
+        <h1>Brew the day,<br>serve with ease.</h1>
+        <p>Your café's orders, billing and QR ordering, all in one calm and simple place.</p>
+      </div>
+      <svg class="lg-art" viewBox="0 0 420 380" role="img" aria-label="A steaming cup of coffee">
+        <circle cx="205" cy="190" r="160" fill="#FFF3C4" opacity=".75"/>
+        <ellipse cx="208" cy="322" rx="150" ry="22" fill="#B88400" opacity=".18"/>
+        <ellipse cx="205" cy="308" rx="150" ry="26" fill="#FFFFFF"/>
+        <ellipse cx="205" cy="308" rx="150" ry="26" fill="none" stroke="#EBC35A" stroke-width="3"/>
+        <ellipse cx="205" cy="300" rx="96" ry="14" fill="#F6E7B4"/>
+        <path d="M292 196 C350 190 352 270 288 272" fill="none" stroke="#EBC35A" stroke-width="20" stroke-linecap="round"/>
+        <path d="M292 196 C340 192 342 262 288 266" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/>
+        <path d="M112 176 H298 C298 258 268 302 205 302 C142 302 112 258 112 176 Z" fill="#FFFFFF" stroke="#EBC35A" stroke-width="3"/>
+        <path d="M128 200 C132 250 152 280 190 292" fill="none" stroke="#FFF1C2" stroke-width="10" stroke-linecap="round" opacity=".9"/>
+        <ellipse cx="205" cy="176" rx="94" ry="17" fill="#FFFFFF" stroke="#EBC35A" stroke-width="3"/>
+        <ellipse cx="205" cy="177" rx="80" ry="12" fill="#6B4226"/>
+        <ellipse cx="205" cy="177" rx="66" ry="9" fill="#8A5A35"/>
+        <path d="M205 170 C192 170 188 179 205 184 C222 179 218 170 205 170 Z" fill="#F3DCB4"/>
+        <g fill="none" stroke="#E0A800" stroke-width="5" stroke-linecap="round" opacity=".65">
+          <path d="M176 146 C164 126 188 114 176 92 C170 80 182 70 178 56"/>
+          <path d="M206 140 C194 118 220 108 206 84 C200 72 212 60 208 46"/>
+          <path d="M236 146 C226 128 248 118 238 98 C233 88 242 80 240 68"/>
+        </g>
+        <g transform="translate(58 300) rotate(-24)"><ellipse rx="16" ry="10" fill="#5A3820"/><path d="M-14 0 C-5 -4 5 4 14 0" fill="none" stroke="#A77852" stroke-width="2"/></g>
+        <g transform="translate(92 336) rotate(18)"><ellipse rx="14" ry="9" fill="#6B4226"/><path d="M-12 0 C-4 -3 4 3 12 0" fill="none" stroke="#A77852" stroke-width="2"/></g>
+        <g transform="translate(352 322) rotate(-10)"><ellipse rx="15" ry="9.5" fill="#5A3820"/><path d="M-13 0 C-5 -4 5 4 13 0" fill="none" stroke="#A77852" stroke-width="2"/></g>
+      </svg>
+    </div>
+
+    <ul class="lg-points">
+      <li><span>01</span><b>Live orders</b><small>New orders reach your screen the moment a customer places them.</small></li>
+      <li><span>02</span><b>Quick billing</b><small>Cash or UPI, printed in seconds with no calculation mistakes.</small></li>
+      <li><span>03</span><b>QR ordering</b><small>Every table has its own QR, so customers order from their phone.</small></li>
+    </ul>
+  </section>
+
+  <section class="lg-panel">
+    <div class="lg-card">
+      <h2>Welcome back</h2>
+      <p class="lg-sub">Sign in to your staff account</p>
+
+      {% if form.non_field_errors %}<div class="alert alert-danger py-2">Wrong username or password.</div>{% endif %}
+
+      <form method="post">{% csrf_token %}
+        <label class="lg-label" for="lg-user">Username</label>
+        <div class="lg-field">
+          <i class="bi bi-person lg-ico"></i>
+          <input id="lg-user" class="lg-input" name="username" autofocus autocomplete="username" placeholder="Enter your username" required>
+        </div>
+
+        <label class="lg-label" for="lg-pass">Password</label>
+        <div class="lg-field">
+          <i class="bi bi-lock lg-ico"></i>
+          <input id="lg-pass" class="lg-input" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+          <button type="button" class="lg-eye" id="lg-eye" aria-label="Show or hide password"><i class="bi bi-eye"></i></button>
+        </div>
+
+        <input type="hidden" name="next" value="{{ next }}">
+        <button class="btn btn-cafe lg-btn">Sign in</button>
+      </form>
+
+      <div class="lg-foot">Need access? Ask the café owner to add you.</div>
+    </div>
+    <div class="lg-copy">© {% now "Y" %} {{ cafe.cafe_name }}</div>
+  </section>
+</div>
+
+<script>
+  // show / hide password
+  document.getElementById('lg-eye').addEventListener('click', function () {
+    var i = document.getElementById('lg-pass');
+    var show = i.type === 'password';
+    i.type = show ? 'text' : 'password';
+    this.innerHTML = show ? '<i class="bi bi-eye-slash"></i>' : '<i class="bi bi-eye"></i>';
+  });
+</script>
+{% endblock %}

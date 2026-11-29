@@ -1,0 +1,28 @@
+<div data-new-count="{{ new_count }}"></div>
+{% if not orders %}<div class="text-center text-muted py-5 fs-5">No orders here.</div>{% endif %}
+<div class="row g-3">
+{% for o in orders %}
+  <div class="col-12 col-md-6 col-xl-4">
+    <div class="card order-card status-{{ o.status }} h-100"><div class="card-body d-flex flex-column">
+      <div class="d-flex justify-content-between">
+        <div><span class="fs-4 fw-bold">#{{ o.order_number }}</span>
+          <span class="fs-5 ms-1">{% if o.table %}Table {{ o.table.table_number }}{% else %}Takeaway{% endif %}</span></div>
+        <span class="badge badge-{{ o.status }} align-self-start fs-6">{{ o.get_status_display }}</span>
+      </div>
+      <div class="text-muted small mb-2">{{ o.created_at|date:"h:i A" }} · {{ o.get_source_display }}
+        {% if o.is_paid %}· <span class="text-success fw-bold">PAID ({{ o.paid_payment.get_payment_method_display }})</span>
+        {% elif o.status != 'cancelled' %}· <span class="text-danger">Unpaid</span>{% endif %}</div>
+      <table class="table table-sm mb-1">
+        {% for i in o.items.all %}<tr><td class="fw-semibold">{{ i.quantity }} × {{ i.item_name_snapshot }}</td><td class="text-end">₹{{ i.total_price|floatformat:"-2" }}</td></tr>{% endfor %}
+        <tr class="fw-bold"><td>Total</td><td class="text-end">₹{{ o.total_amount|floatformat:"-2" }}</td></tr>
+      </table>
+      {% if o.note %}<div class="alert alert-warning py-1 px-2 small mb-2">📝 {{ o.note }}</div>{% endif %}
+      <div class="mt-auto d-flex flex-wrap gap-2">
+        {% if o.next_status %}<button class="btn btn-cafe flex-grow-1" data-status-url="{% url 'orders:status' o.pk %}" data-status="{{ o.next_status }}">{{ o.next_label }}</button>{% endif %}
+        {% if o.can_cancel %}<button class="btn btn-outline-danger" data-status-url="{% url 'orders:status' o.pk %}" data-status="cancelled">Cancel</button>{% endif %}
+        {% if o.status != 'cancelled' %}<a class="btn btn-outline-dark" href="{% url 'billing:bill' o.pk %}">{% if o.is_paid %}Bill{% else %}Bill / Pay{% endif %}</a>{% endif %}
+      </div>
+    </div></div>
+  </div>
+{% endfor %}
+</div>

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block body %}
+{% with app=request.resolver_match.app_name %}
+<div class="layout">
+  <nav class="sidebar">
+    <div class="brand">☕ {{ cafe.cafe_name }}</div>
+
+    <a href="{% url 'sales:dashboard' %}" class="{% if app == 'sales' or app == 'orders' %}active{% endif %}">
+      <i class="bi bi-speedometer2"></i>Dashboard</a>
+    {% if user.role == 'admin' %}
+    <a href="{% url 'menu:list' %}" class="{% if app == 'menu' %}active{% endif %}">
+      <i class="bi bi-cup-hot"></i>Menu</a>
+    {% endif %}
+    <a href="{% url 'tables:list' %}" class="{% if app == 'tables' %}active{% endif %}">
+      <i class="bi bi-qr-code"></i>QR ordering</a>
+    <a href="{% url 'billing:pos' %}" class="{% if app == 'billing' and request.resolver_match.url_name != 'settings' %}active{% endif %}">
+      <i class="bi bi-receipt"></i>Billing</a>
+
+    <div class="side-foot">
+      <div class="user">{{ user.username }} · {{ user.get_role_display }}</div>
+      {% if user.role == 'admin' %}
+      <a class="small-link {% if request.resolver_match.url_name == 'settings' %}active{% endif %}" href="{% url 'billing:settings' %}">Settings</a>
+      <a class="small-link {% if request.resolver_match.url_name|slice:':4' == 'user' %}active{% endif %}" href="{% url 'accounts:users' %}">Users</a>
+      {% endif %}
+      <a class="small-link {% if request.resolver_match.url_name == 'password_change' %}active{% endif %}" href="{% url 'accounts:password_change' %}">Change password</a>
+      <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}
+        <button class="btn btn-link small-link text-start text-decoration-none">Logout</button>
+      </form>
+    </div>
+  </nav>
+  <main class="main">
+    <div class="topbar">
+      <button type="button" class="theme-btn" data-theme-toggle title="Switch dark / light mode" aria-label="Switch dark or light mode">
+        <i class="bi bi-moon-stars when-light"></i><i class="bi bi-sun when-dark"></i>
+      </button>
+    </div>
+    {% for m in messages %}<div class="alert alert-{% if m.tags == 'error' %}danger{% else %}{{ m.tags|default:'info' }}{% endif %}">{{ m }}</div>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+{% endwith %}
+{% endblock %}

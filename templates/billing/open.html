@@ -1,0 +1,14 @@
+{% extends "staff_base.html" %}{% block title %}Unpaid bills{% endblock %}{% block content %}
+{% include "billing/_tabs.html" with tab="open" %}
+<div class="card"><table class="table align-middle mb-0">
+  <thead><tr><th>Order</th><th>Table</th><th>Time</th><th>Status</th><th class="text-end">Total</th><th></th></tr></thead>
+  {% for o in orders %}<tr>
+    <td>#{{ o.order_number }}</td>
+    <td>{% if o.table %}{{ o.table.table_number }}{% else %}Takeaway{% endif %}</td>
+    <td>{{ o.created_at|date:"h:i A" }}</td>
+    <td><span class="badge badge-{{ o.status }}">{{ o.get_status_display }}</span></td>
+    <td class="text-end">₹{{ o.total_amount|floatformat:"-2" }}</td>
+    <td class="text-end"><a class="btn btn-cafe" href="{% url 'billing:bill' o.pk %}">Bill / Pay</a></td>
+  </tr>{% empty %}<tr><td colspan="6" class="text-center text-muted py-4">No unpaid bills 🎉</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

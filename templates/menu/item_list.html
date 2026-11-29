@@ -1,0 +1,28 @@
+{% extends "staff_base.html" %}{% block title %}Menu{% endblock %}{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <h3 class="m-0">Menu</h3>
+  <div class="d-flex gap-2">
+    <a class="btn btn-outline-dark" href="{% url 'menu:categories' %}">Categories</a>
+    <a class="btn btn-outline-dark" href="?inactive={% if show_inactive %}0{% else %}1{% endif %}">{% if show_inactive %}Hide{% else %}Show{% endif %} removed</a>
+    <a class="btn btn-cafe" href="{% url 'menu:add' %}">+ Add item</a>
+  </div>
+</div>
+{% regroup items by category as groups %}
+{% for g in groups %}
+<h5 class="mt-4">{{ g.grouper.name }}</h5>
+<div class="card"><table class="table align-middle mb-0">
+{% for i in g.list %}<tr class="{% if not i.is_active %}text-muted{% endif %}">
+  <td style="width:64px">{% if i.image %}<img src="{{ i.image.url }}" width="48" height="48" style="object-fit:cover;border-radius:8px">{% endif %}</td>
+  <td><b>{{ i.name }}</b>{% if not i.is_active %} <span class="badge bg-secondary">removed</span>{% endif %}
+      <div class="small text-muted">{{ i.description }}</div></td>
+  <td>₹{{ i.price|floatformat:"-2" }}</td>
+  <td><form method="post" action="{% url 'menu:toggle' i.pk %}">{% csrf_token %}
+    <button class="btn btn-sm {% if i.is_available %}btn-success{% else %}btn-outline-danger{% endif %}">{% if i.is_available %}Available{% else %}Unavailable{% endif %}</button></form></td>
+  <td class="text-end text-nowrap">
+    <a class="btn btn-sm btn-outline-dark" href="{% url 'menu:edit' i.pk %}">Edit</a>
+    <form method="post" action="{% url 'menu:delete' i.pk %}" class="d-inline" onsubmit="return confirm('{% if i.is_active %}Remove from menu?{% else %}Restore item?{% endif %}')">{% csrf_token %}
+      <button class="btn btn-sm btn-outline-danger">{% if i.is_active %}Remove{% else %}Restore{% endif %}</button></form></td>
+</tr>{% endfor %}
+</table></div>
+{% empty %}<p class="text-muted">No items yet. Add a category first, then add items.</p>{% endfor %}
+{% endblock %}

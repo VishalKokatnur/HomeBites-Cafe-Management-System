@@ -1,0 +1,59 @@
+{% extends "staff_base.html" %}{% block title %}Dashboard{% endblock %}
+{% block content %}
+<style>
+  .screens-panel{background:var(--cream);border:1px solid #E2D0B0;border-radius:16px;padding:22px 28px;color:var(--dark);display:flex;flex-direction:column;height:calc(100vh - 330px);min-height:360px}
+  .screens-panel .panel-title{font-weight:600;font-size:1.2rem;margin-bottom:18px;color:var(--dark)}
+  .screens-panel .tile-grid{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:12px 40px}
+  .screens-panel .tile-grid > a:last-child:nth-child(odd){grid-column:1 / -1}
+  .screens-panel a.tile{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;background:transparent;border:1px solid transparent;border-radius:12px;padding:10px 12px;color:var(--dark);text-decoration:none;transform:none}
+  .screens-panel a.tile:hover{background:var(--cream2);border-color:#E2D0B0;color:var(--dark);transform:none}
+  .screens-panel a.tile i{font-size:2.2rem;line-height:1;color:var(--brown);margin:0 0 12px 0}
+  .screens-panel a.tile .t{font-weight:700;font-size:1.45rem;color:var(--dark)}
+  .screens-panel a.tile .d{font-size:1rem;color:#7a6657;margin-top:2px}
+  @media(max-width:768px){
+    .screens-panel{height:auto;min-height:0}
+    .screens-panel .tile-grid{grid-template-columns:1fr;grid-template-rows:none}
+  }
+</style>
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+  <h3 class="m-0">Dashboard <small class="text-muted fs-6">Today</small></h3>
+  <div class="d-flex gap-2">
+    <a class="btn btn-cafe" href="{% url 'orders:board' %}"><i class="bi bi-bell me-1"></i>Live orders{% if pending %} <span class="badge bg-danger ms-1">{{ pending }}</span>{% endif %}</a>
+    {% if user.role == 'admin' %}<a class="btn btn-outline-dark" href="{% url 'sales:report' %}"><i class="bi bi-graph-up me-1"></i>Sales report</a>{% endif %}
+  </div>
+</div>
+
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-4 col-xl-2"><div class="card stat p-3"><div class="text-muted">Today's Orders</div><div class="v">{{ orders_today }}</div></div></div>
+  <div class="col-6 col-lg-4 col-xl-2"><div class="card stat p-3"><div class="text-muted">Today's Sales</div><div class="v">₹{{ stats.sales|floatformat:"-2" }}</div></div></div>
+  <div class="col-6 col-lg-4 col-xl-2"><div class="card stat p-3"><div class="text-muted">Cash</div><div class="v">₹{{ stats.cash|floatformat:"-2" }}</div></div></div>
+  <div class="col-6 col-lg-4 col-xl-2"><div class="card stat p-3"><div class="text-muted">UPI</div><div class="v">₹{{ stats.upi|floatformat:"-2" }}</div></div></div>
+  <div class="col-6 col-lg-4 col-xl-2"><div class="card stat p-3"><div class="text-muted">Pending Orders</div><div class="v text-danger">{{ pending }}</div></div></div>
+  <div class="col-6 col-lg-4 col-xl-2"><div class="card stat p-3"><div class="text-muted">Completed</div><div class="v">{{ completed }}</div></div></div>
+</div>
+
+<div class="screens-panel">
+  <div class="panel-title">Start with these {% if user.role == 'admin' %}4{% else %}3{% endif %} screens</div>
+  <div class="tile-grid">
+    <a class="tile" href="{% url 'sales:dashboard' %}">
+      <i class="bi bi-grid-1x2"></i>
+      <div class="t">1. Dashboard</div><div class="d">Sales and orders overview</div>
+    </a>
+    {% if user.role == 'admin' %}
+    <a class="tile" href="{% url 'menu:list' %}">
+      <i class="bi bi-fork-knife"></i>
+      <div class="t">2. Menu</div><div class="d">Food and beverage management</div>
+    </a>
+    {% endif %}
+    <a class="tile" href="{% url 'tables:list' %}">
+      <i class="bi bi-qr-code"></i>
+      <div class="t">{% if user.role == 'admin' %}3{% else %}2{% endif %}. QR ordering</div><div class="d">Customer mobile ordering</div>
+    </a>
+    <a class="tile" href="{% url 'billing:pos' %}">
+      <i class="bi bi-receipt"></i>
+      <div class="t">{% if user.role == 'admin' %}4{% else %}3{% endif %}. Billing</div><div class="d">Payments and bill printing</div>
+    </a>
+  </div>
+</div>
+{% endblock %}
