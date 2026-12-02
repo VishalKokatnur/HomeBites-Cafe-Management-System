@@ -10,6 +10,9 @@ if not DEBUG and SECRET_KEY.startswith("dev-only"):
 
 ALLOWED_HOSTS = [h for h in os.environ.get("ALLOWED_HOSTS", "").split(",") if h] or (["*"] if DEBUG else [])
 CSRF_TRUSTED_ORIGINS = [o for o in os.environ.get("CSRF_TRUSTED_ORIGINS", "").split(",") if o]
+if DEBUG:
+    # On your laptop, the free tunnel (trycloudflare.com) is trusted automatically
+    CSRF_TRUSTED_ORIGINS += ["https://*.trycloudflare.com"]
 
 # Public address put inside the table QR codes. No trailing slash.
 SITE_URL = os.environ.get("SITE_URL", "").rstrip("/")

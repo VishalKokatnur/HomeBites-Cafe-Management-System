@@ -1,12 +1,12 @@
-{% extends "staff_base.html" %}{% block title %}Tables{% endblock %}{% block content %}
+{% extends "staff_base.html" %}
+
+{% block title %}Tables{% endblock %}
+
+{% block content %}
 <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
   <h3 class="m-0">Tables</h3>
   {% if user.role == 'admin' %}<a class="btn btn-cafe" href="{% url 'tables:add' %}">+ Add table</a>{% endif %}
 </div>
-
-{% if not site_url %}
-<div class="alert alert-warning small">QR codes currently use <b>{{ request.get_host }}</b>. A customer's phone can only open that if it can reach it. Set <code>SITE_URL</code> before you print the QR codes.</div>
-{% endif %}
 
 <div class="row g-3">
 {% for t in tables %}
@@ -17,7 +17,7 @@
       <div>Seats {{ t.capacity }}</div>
       <div class="fw-semibold mb-2">{{ s }}</div>
       <button class="btn btn-sm btn-outline-dark" data-bs-toggle="modal" data-bs-target="#qrModal"
-              data-qr="{% url 'tables:qr' t.pk %}" data-table="Table {{ t.table_number }}">▦ View QR</button>
+              data-qr="{% url 'tables:qr' t.pk %}" data-link="{{ t.qr_link }}" data-table="Table {{ t.table_number }}">▦ View QR</button>
       {% if user.role == 'admin' %}
       <a class="btn btn-sm btn-outline-dark" href="{% url 'tables:edit' t.pk %}">Edit</a>
       <form class="d-inline" method="post" action="{% url 'tables:toggle' t.pk %}">{% csrf_token %}
@@ -40,7 +40,16 @@
         <button class="btn-close" data-bs-dismiss="modal"></button></div>
       <div class="modal-body">
         <img id="qrImg" src="" alt="Table QR code" class="img-fluid">
-        <div class="small text-muted mt-2">Scan to open the menu. To print: right-click the image → Save image as.</div>
+        <div class="small text-break text-muted mt-2" id="qrLink"></div>
+        {% if qr_local %}
+        <div class="alert alert-danger small mt-2 mb-0 text-start">
+          This QR only works on this computer. Start the tunnel and keep its window open, then reload this page. Or open this page through the tunnel address (https://...trycloudflare.com).
+        </div>
+        {% else %}
+        <a id="qrOpen" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-outline-dark mt-2">Test this link</a>
+        <div class="small text-success mt-2">This address works on phones as long as the tunnel is running.</div>
+        {% endif %}
+        <div class="small text-muted mt-2">To print: right-click the image → Save image as.</div>
       </div>
     </div>
   </div>
@@ -53,6 +62,9 @@
     const b = e.relatedTarget;
     document.getElementById('qrTitle').textContent = b.dataset.table;
     document.getElementById('qrImg').src = b.dataset.qr;
+    document.getElementById('qrLink').textContent = b.dataset.link;
+    const open = document.getElementById('qrOpen');
+    if (open) open.href = b.dataset.link;
   });
 </script>
 {% endblock %}

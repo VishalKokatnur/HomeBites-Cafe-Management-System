@@ -1,0 +1,435 @@
+[
+{
+ "model": "menu.category",
+ "pk": 1,
+ "fields": {
+  "name": "Hot Beverages",
+  "description": "",
+  "sort_order": 0
+ }
+},
+{
+ "model": "menu.category",
+ "pk": 2,
+ "fields": {
+  "name": "Cold Beverages",
+  "description": "",
+  "sort_order": 0
+ }
+},
+{
+ "model": "menu.category",
+ "pk": 3,
+ "fields": {
+  "name": "Soda & Fresh Drinks",
+  "description": "",
+  "sort_order": 0
+ }
+},
+{
+ "model": "menu.category",
+ "pk": 4,
+ "fields": {
+  "name": "Bread & Sandwiches",
+  "description": "",
+  "sort_order": 0
+ }
+},
+{
+ "model": "menu.category",
+ "pk": 5,
+ "fields": {
+  "name": "Indian Street Food",
+  "description": "",
+  "sort_order": 0
+ }
+},
+{
+ "model": "menu.category",
+ "pk": 6,
+ "fields": {
+  "name": "Maggi & Noodles",
+  "description": "",
+  "sort_order": 0
+ }
+},
+{
+ "model": "menu.category",
+ "pk": 7,
+ "fields": {
+  "name": "Ice Cream Cup",
+  "description": "",
+  "sort_order": 0
+ }
+},
+{
+ "model": "menu.menuitem",
+ "pk": 1,
+ "fields": {
+  "category": 1,
+  "name": "Coffee",
+  "description": "",
+  "price": "30.00",
+  "image": "menu/top-view-hot-espresso-with-brown-coffee-seeds-brown-wooden-desk-coffee-cup-drink_1_xk2zoAG.avif",
+  "is_available": true,
+  "is_active": false
+ }
+},
+{
+ "model": "menu.menuitem",
+ "pk": 2,
+ "fields": {
+  "category": 1,
+  "name": "Boost",
+  "description": "",
+  "price": "50.00",
+  "image": "",
+  "is_available": true,
+  "is_active": false
+ }
+},
+{
+ "model": "menu.menuitem",
+ "pk": 3,
+ "fields": {
+  "category": 1,
+  "name": "Regular Tea",
+  "description": "",
+  "price": "30.00",
+  "image": "menu/Regular_Tea.jpg",
+  "is_available": true,
+  "is_active": true
+ }
+},
+{
+ "model": "menu.menuitem",
+ "pk": 4,
+ "fields": {
+  "category": 1,
+  "name": "Special Tea",
+  "description": "",
+  "price": "30.00",
+  "image": "menu/Special_Tea.jpg",
+  "is_available": true,
+  "is_active": true
+ }
+},
+{
+ "model": "menu.menuitem",
+ "pk": 5,
+ "fields": {
+  "category": 1,
+  "name": "Ginger Tea",
+  "description": "",
+  "price": "30.00",
+  "image": "menu/Ginger_Tea.jpg",
+  "is_available": true,
+  "is_active": true
+ }
+},
+{
+ "model": "menu.menuitem",
+ "pk": 6,
+ "fields": {
+  "category": 1,
+  "name": "Masala Tea",
+  "description": "",
+  "price": "30.00",
+  "image": "menu/Masala_Tea.jpg",
+  "is_available": true,
+  "is_active": true
+ }
+},
+{
+ "model": "menu.menuitem",
+ "pk": 7,
+ "fields": {
+  "category": 1,
+  "name": "Lemon Tea",
+  "description": "",
+  "price": "30.00",
+  "image": "menu/Lemon_Tea.jpg",
+  "is_available": true,
+  "is_active": true
+ }
+},
+{
+ "model": "menu.menuitem",
+ "pk": 8,
+ "fields": {
+  "category": 1,
+  "name": "Green Tea",
+  "description": "",
+  "price": "30.00",
+  "image": "menu/Green_Tea.jpg",
+  "is_available": true,
+  "is_active": true
+ }
+},
+{
+ "model": "menu.menuitem",
+ "pk": 9,
+ "fields": {
+  "category": 1,
+  "name": "Black Tea",
+  "description": "",
+  "price": "30.00",
+  "image": "menu/Black_Tea.jpg",
+  "is_available": true,
+  "is_active": true
+ }
+},
+{
+ "model": "menu.menuitem",
+ "pk": 10,
+ "fields": {
+  "category": 1,
+  "name": "Regular Coffee",
+  "description": "",
+  "price": "40.00",
+  "image": "menu/Regular_Coffee.jpg",
+  "is_available": true,
+  "is_active": true
+ }
+},
+{
+ "model": "menu.menuitem",
+ "pk": 11,
+ "fields": {
+  "category": 1,
+  "name": "Milk Coffee",
+  "description": "",
+  "price": "40.00",
+  "image": "menu/Milk_Coffee.jpg",
+  "is_available": true,
+  "is_active": true
+ }
+},
+{
+ "model": "menu.menuitem",
+ "pk": 12,
+ "fields": {
+  "category": 1,
+  "name": "Boost",
+  "description": "",
+  "price": "50.00",
+  "image": "menu/Boost.jpg",
+  "is_available": true,
+  "is_active": true
+ }
+},
+{
+ "model": "menu.menuitem",
+ "pk": 13,
+ "fields": {
+  "category": 1,
+  "name": "Horlicks",
+  "description": "",
+  "price": "50.00",
+  "image": "menu/Horlicks.jpg",
+  "is_available": true,
+  "is_active": true
+ }
+},
+{
+ "model": "menu.menuitem",
+ "pk": 14,
+ "fields": {
+  "category": 1,
+  "name": "Bournvita",
+  "description": "",
+  "price": "50.00",
+  "image": "menu/Bournvita.jpg",
+  "is_available": true,
+  "is_active": true
+ }
+},
+{
+ "model": "menu.menuitem",
+ "pk": 15,
+ "fields": {
+  "category": 1,
+  "name": "Hot Milk",
+  "description": "",
+  "price": "50.00",
+  "image": "menu/Hot_Milk.jpg",
+  "is_available": true,
+  "is_active": true
+ }
+},
+{
+ "model": "menu.menuitem",
+ "pk": 16,
+ "fields": {
+  "category": 2,
+  "name": "Cold Coffee",
+  "description": "",
+  "price": "60.00",
+  "image": "menu/cold-coffee.jpg",
+  "is_available": true,
+  "is_active": true
+ }
+},
+{
+ "model": "menu.menuitem",
+ "pk": 17,
+ "fields": {
+  "category": 2,
+  "name": "Cold Boost",
+  "description": "",
+  "price": "60.00",
+  "image": "menu/Cold_Boost.jpg",
+  "is_available": true,
+  "is_active": true
+ }
+},
+{
+ "model": "menu.menuitem",
+ "pk": 18,
+ "fields": {
+  "category": 2,
+  "name": "Cold Horlicks",
+  "description": "",
+  "price": "60.00",
+  "image": "menu/Cold_Horlicks.jpg",
+  "is_available": true,
+  "is_active": true
+ }
+},
+{
+ "model": "menu.menuitem",
+ "pk": 19,
+ "fields": {
+  "category": 3,
+  "name": "Plain Soda",
+  "description": "",
+  "price": "40.00",
+  "image": "menu/Plain_Soda.jpg",
+  "is_available": true,
+  "is_active": true
+ }
+},
+{
+ "model": "menu.menuitem",
+ "pk": 20,
+ "fields": {
+  "category": 3,
+  "name": "Water Bottle",
+  "description": "",
+  "price": "25.00",
+  "image": "menu/Water_Bottle.webp",
+  "is_available": true,
+  "is_active": true
+ }
+},
+{
+ "model": "menu.menuitem",
+ "pk": 21,
+ "fields": {
+  "category": 3,
+  "name": "Cold Drinks",
+  "description": "",
+  "price": "40.00",
+  "image": "menu/Cold_Drinks.jpg",
+  "is_available": true,
+  "is_active": true
+ }
+},
+{
+ "model": "menu.menuitem",
+ "pk": 22,
+ "fields": {
+  "category": 4,
+  "name": "Bread Omelette",
+  "description": "2 Piece of bread cooked with omelette",
+  "price": "60.00",
+  "image": "menu/bread-omelette.jpg",
+  "is_available": true,
+  "is_active": true
+ }
+},
+{
+ "model": "menu.menuitem",
+ "pk": 23,
+ "fields": {
+  "category": 4,
+  "name": "Bread Jam",
+  "description": "Four Piece Bread Added With Jam",
+  "price": "50.00",
+  "image": "menu/Bread_and_Jam.jpg",
+  "is_available": true,
+  "is_active": true
+ }
+},
+{
+ "model": "menu.menuitem",
+ "pk": 24,
+ "fields": {
+  "category": 4,
+  "name": "Plain Veg Sandwich",
+  "description": "Four Piece Bread Added With Plain Veg",
+  "price": "60.00",
+  "image": "menu/Plain_Veg_Sandwich.jpg",
+  "is_available": true,
+  "is_active": true
+ }
+},
+{
+ "model": "menu.menuitem",
+ "pk": 25,
+ "fields": {
+  "category": 4,
+  "name": "Veg Cheese Sandwich",
+  "description": "Four Piece Bread Added With Sandwich",
+  "price": "60.00",
+  "image": "menu/Veg_Cheese_Sandwich.jpg",
+  "is_available": true,
+  "is_active": true
+ }
+},
+{
+ "model": "menu.menuitem",
+ "pk": 26,
+ "fields": {
+  "category": 4,
+  "name": "Grilled Sandwich",
+  "description": "Four Piece Bread Added With Grilled",
+  "price": "70.00",
+  "image": "menu/Grilled_Sandwich.jpg",
+  "is_available": true,
+  "is_active": true
+ }
+},
+{
+ "model": "menu.menuitem",
+ "pk": 27,
+ "fields": {
+  "category": 5,
+  "name": "Vada Pav",
+  "description": "Two Bun Added With Vada Made By Home Special",
+  "price": "50.00",
+  "image": "menu/Vada_Pav.jpg",
+  "is_available": true,
+  "is_active": true
+ }
+},
+{
+ "model": "menu.menuitem",
+ "pk": 28,
+ "fields": {
+  "category": 5,
+  "name": "Pav Bhaji",
+  "description": "Pav Added With Baji",
+  "price": "70.00",
+  "image": "menu/Pav_Bhaji.jpg",
+  "is_available": true,
+  "is_active": true
+ }
+},
+{
+ "model": "menu.menuitem",
+ "pk": 29,
+ "fields": {
+  "category": 5,
+  "name": "Samosa",
+  "description": 
