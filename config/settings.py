@@ -8,14 +8,28 @@ SECRET_KEY = os.environ.get("SECRET_KEY", "dev-only-insecure-key-change-in-produ
 if not DEBUG and SECRET_KEY.startswith("dev-only"):
     raise RuntimeError("Set SECRET_KEY in the environment when DEBUG=0")
 
-ALLOWED_HOSTS = [h for h in os.environ.get("ALLOWED_HOSTS", "").split(",") if h] or (["*"] if DEBUG else [])
+ALLOWED_HOSTS = [h for h in os.environ.get("ALLOWED_HOSTS", "").split(",") if h]
 CSRF_TRUSTED_ORIGINS = [o for o in os.environ.get("CSRF_TRUSTED_ORIGINS", "").split(",") if o]
 if DEBUG:
     # On your laptop, the free tunnel (trycloudflare.com) is trusted automatically
     CSRF_TRUSTED_ORIGINS += ["https://*.trycloudflare.com"]
 
 # Public address put inside the table QR codes. No trailing slash.
-SITE_URL = os.environ.get("SITE_URL", "").rstrip("/")
+# On Render this is filled in automatically (RENDER_EXTERNAL_URL); elsewhere set SITE_URL yourself.
+SITE_URL = (os.environ.get("SITE_URL") or os.environ.get("RENDER_EXTERNAL_URL", "")).rstrip("/")
+
+_render_host = os.environ.get("RENDER_EXTERNAL_HOSTNAME", "")
+if _render_host:
+    ALLOWED_HOSTS.append(_render_host)
+    CSRF_TRUSTED_ORIGINS.append("https://" + _render_host)
+if SITE_URL.startswith("http"):
+    _host = SITE_URL.split("://", 1)[1]
+    if _host not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append(_host)
+    if SITE_URL not in CSRF_TRUSTED_ORIGINS:
+        CSRF_TRUSTED_ORIGINS.append(SITE_URL)
+if DEBUG:
+    ALLOWED_HOSTS = ["*"]
 
 INSTALLED_APPS = [
     "django.contrib.admin",
@@ -58,7 +72,11 @@ TEMPLATES = [{
     ]},
 }]
 
-if os.environ.get("DB_NAME"):
+# Database: Render gives DATABASE_URL; otherwise DB_* variables; otherwise local SQLite.
+if os.environ.get("DATABASE_URL"):
+    import dj_database_url
+    DATABASES = {"default": dj_database_url.config(conn_max_age=600)}
+elif os.environ.get("DB_NAME"):
     DATABASES = {"default": {
         "ENGINE": "django.db.backends.postgresql",
         "NAME": os.environ["DB_NAME"],
