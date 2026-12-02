@@ -1,4 +1,7 @@
-{% extends "base.html" %}{% block body %}
-<div class="container py-5 text-center"><h1>Not allowed</h1>
-<p>You don't have permission to open this page.</p>
-<a class="btn btn-cafe" href="/">Back to dashboard</a></div>{% endblock %}
+{% extends "base.html" %}{% block title %}Not allowed{% endblock %}{% block body %}
+<div class="d-flex flex-column align-items-center justify-content-center text-center px-3" style="min-height:100vh">
+  <p style="font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)">ERROR 403</p>
+  <h1 style="font-family:var(--font-serif);font-weight:300;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(2.4rem,6vw,4rem)">Not allowed</h1>
+  <p style="color:var(--muted);max-width:340px">You don't have permission to open this page.</p>
+  <a class="btn btn-cafe btn-lg-touch px-4 mt-2" href="/">Back to dashboard &rarr;</a>
+</div>{% endblock %}

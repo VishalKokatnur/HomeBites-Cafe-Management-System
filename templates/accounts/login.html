@@ -1,139 +1,413 @@
-{% extends "base.html" %}{% block title %}Staff login · {{ cafe.cafe_name }}{% endblock %}
-{% block body %}
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  .lg-wrap{min-height:100vh;display:grid;grid-template-columns:1.15fr 1fr;font-family:'Inter',system-ui,sans-serif}
-  /* left: golden hero */
-  .lg-hero{position:relative;overflow:hidden;padding:36px 56px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;background:linear-gradient(140deg,#FFF8E1 0%,#FFE9A8 55%,#F6CC55 100%);color:#2B2415}
-  .lg-brand{letter-spacing:.34em;font-size:.78rem;font-weight:600;text-transform:uppercase}
-  .lg-hero-body{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
-  .lg-hero h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:clamp(2.3rem,4.2vw,4.1rem);line-height:1.05;letter-spacing:.01em;text-transform:uppercase;margin:0 0 16px}
-  .lg-hero p{max-width:370px;color:#4d4120;font-size:1rem;line-height:1.6;margin:0}
-  .lg-art{width:min(400px,100%);height:auto;flex-shrink:0}
-  .lg-points{list-style:none;margin:0;padding:20px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;border-top:1px solid rgba(43,36,21,.2)}
-  .lg-points span{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:1.9rem;font-weight:700;color:#A87800;line-height:1}
-  .lg-points b{display:block;margin-top:6px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
-  .lg-points small{display:block;margin-top:4px;color:#5d4f27;font-size:.82rem;line-height:1.45}
-  /* right: white sign-in panel */
-  .lg-panel{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;background:#fff;color:#2B2415}
-  .lg-card{width:100%;max-width:400px}
-  .lg-card h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:700;font-size:2.4rem;margin:0 0 4px}
-  .lg-sub{color:#7a6c45;margin:0 0 26px}
-  .lg-label{display:block;font-size:.82rem;font-weight:600;margin-bottom:6px;color:#4d4120}
-  .lg-field{position:relative;margin-bottom:18px}
-  .lg-field > i.lg-ico{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:#B88400;font-size:1.1rem;pointer-events:none}
-  .lg-input{width:100%;height:52px;border:1px solid #E6DAB8;border-radius:12px;padding:0 48px 0 46px;font-size:1rem;background:#FFFDF5;color:#2B2415;outline:none;transition:border-color .15s,box-shadow .15s}
-  .lg-input:focus{border-color:#F2B705;box-shadow:0 0 0 4px rgba(242,183,5,.22);background:#fff}
-  .lg-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:40px;height:40px;border:0;background:transparent;color:#8A6A00;font-size:1.1rem;border-radius:10px;cursor:pointer}
-  .lg-eye:hover{background:#FFF0BF}
-  .lg-btn{width:100%;height:54px;border-radius:12px;font-size:1rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-top:6px}
-  .lg-foot{margin-top:22px;text-align:center;font-size:.85rem;color:#7a6c45}
-  .lg-copy{margin-top:36px;font-size:.78rem;color:#9a8c60}
-  /* dark mode */
-  [data-bs-theme=dark] .lg-hero{background:linear-gradient(140deg,#1c1708 0%,#2a2210 55%,#3b2f0e 100%);color:#f5ecd2}
-  [data-bs-theme=dark] .lg-hero p{color:#cdbf94}
-  [data-bs-theme=dark] .lg-points{border-top-color:rgba(245,236,210,.2)}
-  [data-bs-theme=dark] .lg-points span{color:#F2B705}
-  [data-bs-theme=dark] .lg-points small{color:#b8aa82}
-  [data-bs-theme=dark] .lg-panel{background:#14110a;color:#f5ecd2}
-  [data-bs-theme=dark] .lg-sub,[data-bs-theme=dark] .lg-foot{color:#b8aa82}
-  [data-bs-theme=dark] .lg-label{color:#e6d9b0}
-  [data-bs-theme=dark] .lg-input{background:#1f1a0f;border-color:#3a3218;color:#f5ecd2}
-  [data-bs-theme=dark] .lg-input:focus{background:#241e10;border-color:#E0A800;box-shadow:0 0 0 4px rgba(224,168,0,.25)}
-  [data-bs-theme=dark] .lg-eye{color:#F2B705}
-  [data-bs-theme=dark] .lg-eye:hover{background:#2A2410}
-  [data-bs-theme=dark] .lg-copy{color:#8a7d58}
-  /* phones and small windows */
-  @media(max-width:900px){
-    .lg-wrap{grid-template-columns:1fr}
-    .lg-hero{padding:22px 24px;gap:12px}
-    .lg-hero h1{font-size:2rem;margin-bottom:8px}
-    .lg-hero p{font-size:.92rem}
-    .lg-art{width:150px}
-    .lg-points{display:none}
-    .lg-panel{padding:28px 20px 36px}
-  }
-</style>
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Staff login · HOME BITE CAFE — Made for Good Food & Happy Moments</title>
 
-<div class="lg-wrap">
-  <section class="lg-hero">
-    <div class="lg-brand">☕ &nbsp;{{ cafe.cafe_name }}</div>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-    <div class="lg-hero-body">
-      <div>
-        <h1>Brew the day,<br>serve with ease.</h1>
-        <p>Your café's orders, billing and QR ordering, all in one calm and simple place.</p>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: { DEFAULT: '#F5F3EE', light: '#F8F6F2', studio: '#F4F2ED', taupe: '#EAE6DF', card: '#ECE8E1' },
+            espresso: { DEFAULT: '#1E1C1A', light: '#3A3632' },
+            warmgray: '#6E6862',
+            hairline: '#DCD6CD',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          letterSpacing: { 'editorial': '0.22em', 'widest-xl': '0.28em' }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body { background-color:#F5F3EE; color:#1E1C1A; font-family:'Plus Jakarta Sans',sans-serif; -webkit-font-smoothing:antialiased; }
+    .reveal-up { opacity:0; transform:translateY(22px); transition:opacity .85s cubic-bezier(.16,1,.3,1), transform .85s cubic-bezier(.16,1,.3,1); }
+    .reveal-up.visible { opacity:1; transform:translateY(0); }
+    ::-webkit-scrollbar { width:6px; }
+    ::-webkit-scrollbar-track { background:#F5F3EE; }
+    ::-webkit-scrollbar-thumb { background:#CFC8BE; border-radius:9999px; }
+    ::-webkit-scrollbar-thumb:hover { background:#A9A094; }
+  </style>
+</head>
+<body class="selection:bg-espresso selection:text-cream overflow-x-hidden">
+
+  <!-- 1. TOP NAVIGATION -->
+  <header id="navbar" class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-hairline transition-all duration-300">
+    <div class="max-w-[1320px] mx-auto px-6 sm:px-10 lg:px-14 h-20 flex items-center justify-between">
+      <a href="#home" class="font-serif text-xl sm:text-2xl tracking-widest-xl text-espresso font-normal uppercase">HOME BITE CAFE</a>
+
+      <nav class="hidden md:flex items-center space-x-9 text-[11px] font-medium tracking-[0.18em] text-warmgray uppercase">
+        <a href="#home" class="nav-link text-espresso transition-colors hover:text-espresso">HOME</a>
+        <a href="#cafe-story" class="nav-link transition-colors hover:text-espresso">CAFÉ</a>
+        <a href="#shop" class="nav-link transition-colors hover:text-espresso">SHOP</a>
+        <a href="#sourcing" class="nav-link transition-colors hover:text-espresso">OUR STORY</a>
+        <a href="#journal" class="nav-link transition-colors hover:text-espresso">JOURNAL</a>
+      </nav>
+
+      <div class="flex items-center space-x-3 sm:space-x-5">
+        <!-- STAFF LOGIN (opens the real Django login) -->
+        <button onclick="openLogin()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-espresso text-cream text-[10px] font-medium tracking-[0.16em] uppercase hover:bg-espresso-light transition">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.5 20.1a7.5 7.5 0 0115 0" /></svg>
+          <span>STAFF LOGIN</span>
+        </button>
+
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg text-espresso hover:bg-cream-taupe/60" aria-label="Toggle Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 17h16" /></svg>
+        </button>
       </div>
-      <svg class="lg-art" viewBox="0 0 420 380" role="img" aria-label="A steaming cup of coffee">
-        <circle cx="205" cy="190" r="160" fill="#FFF3C4" opacity=".75"/>
-        <ellipse cx="208" cy="322" rx="150" ry="22" fill="#B88400" opacity=".18"/>
-        <ellipse cx="205" cy="308" rx="150" ry="26" fill="#FFFFFF"/>
-        <ellipse cx="205" cy="308" rx="150" ry="26" fill="none" stroke="#EBC35A" stroke-width="3"/>
-        <ellipse cx="205" cy="300" rx="96" ry="14" fill="#F6E7B4"/>
-        <path d="M292 196 C350 190 352 270 288 272" fill="none" stroke="#EBC35A" stroke-width="20" stroke-linecap="round"/>
-        <path d="M292 196 C340 192 342 262 288 266" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round"/>
-        <path d="M112 176 H298 C298 258 268 302 205 302 C142 302 112 258 112 176 Z" fill="#FFFFFF" stroke="#EBC35A" stroke-width="3"/>
-        <path d="M128 200 C132 250 152 280 190 292" fill="none" stroke="#FFF1C2" stroke-width="10" stroke-linecap="round" opacity=".9"/>
-        <ellipse cx="205" cy="176" rx="94" ry="17" fill="#FFFFFF" stroke="#EBC35A" stroke-width="3"/>
-        <ellipse cx="205" cy="177" rx="80" ry="12" fill="#6B4226"/>
-        <ellipse cx="205" cy="177" rx="66" ry="9" fill="#8A5A35"/>
-        <path d="M205 170 C192 170 188 179 205 184 C222 179 218 170 205 170 Z" fill="#F3DCB4"/>
-        <g fill="none" stroke="#E0A800" stroke-width="5" stroke-linecap="round" opacity=".65">
-          <path d="M176 146 C164 126 188 114 176 92 C170 80 182 70 178 56"/>
-          <path d="M206 140 C194 118 220 108 206 84 C200 72 212 60 208 46"/>
-          <path d="M236 146 C226 128 248 118 238 98 C233 88 242 80 240 68"/>
-        </g>
-        <g transform="translate(58 300) rotate(-24)"><ellipse rx="16" ry="10" fill="#5A3820"/><path d="M-14 0 C-5 -4 5 4 14 0" fill="none" stroke="#A77852" stroke-width="2"/></g>
-        <g transform="translate(92 336) rotate(18)"><ellipse rx="14" ry="9" fill="#6B4226"/><path d="M-12 0 C-4 -3 4 3 12 0" fill="none" stroke="#A77852" stroke-width="2"/></g>
-        <g transform="translate(352 322) rotate(-10)"><ellipse rx="15" ry="9.5" fill="#5A3820"/><path d="M-13 0 C-5 -4 5 4 13 0" fill="none" stroke="#A77852" stroke-width="2"/></g>
-      </svg>
     </div>
 
-    <ul class="lg-points">
-      <li><span>01</span><b>Live orders</b><small>New orders reach your screen the moment a customer places them.</small></li>
-      <li><span>02</span><b>Quick billing</b><small>Cash or UPI, printed in seconds with no calculation mistakes.</small></li>
-      <li><span>03</span><b>QR ordering</b><small>Every table has its own QR, so customers order from their phone.</small></li>
-    </ul>
-  </section>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-hairline bg-cream px-6 py-5 space-y-4">
+      <div class="flex flex-col space-y-3 text-xs tracking-[0.18em] uppercase text-warmgray">
+        <a href="#home" onclick="toggleMobileMenu()" class="text-espresso py-1">HOME</a>
+        <a href="#cafe-story" onclick="toggleMobileMenu()" class="hover:text-espresso py-1">CAFÉ</a>
+        <a href="#shop" onclick="toggleMobileMenu()" class="hover:text-espresso py-1">SHOP</a>
+        <a href="#sourcing" onclick="toggleMobileMenu()" class="hover:text-espresso py-1">OUR STORY</a>
+        <a href="#journal" onclick="toggleMobileMenu()" class="hover:text-espresso py-1">JOURNAL</a>
+      </div>
+    </div>
+  </header>
 
-  <section class="lg-panel">
-    <div class="lg-card">
-      <h2>Welcome back</h2>
-      <p class="lg-sub">Sign in to your staff account</p>
-
-      {% if form.non_field_errors %}<div class="alert alert-danger py-2">Wrong username or password.</div>{% endif %}
-
-      <form method="post">{% csrf_token %}
-        <label class="lg-label" for="lg-user">Username</label>
-        <div class="lg-field">
-          <i class="bi bi-person lg-ico"></i>
-          <input id="lg-user" class="lg-input" name="username" autofocus autocomplete="username" placeholder="Enter your username" required>
+  <!-- 2. HERO -->
+  <section id="home" class="relative bg-cream-studio border-b border-hairline overflow-hidden">
+    <div class="max-w-[1320px] mx-auto px-6 sm:px-10 lg:px-14 py-14 sm:py-20 lg:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <div class="lg:col-span-5 space-y-7 reveal-up visible z-10">
+          <h1 class="font-serif font-light text-[2.75rem] sm:text-[3.6rem] xl:text-[4.25rem] leading-[1.06] tracking-[0.04em] text-espresso uppercase">
+            Made<br />for Good<br />Food<br />& Happy Moments
+          </h1>
+          <p class="text-[13.5px] sm:text-[14.5px] leading-[1.75] text-warmgray max-w-[360px] font-normal">
+          Enjoy freshly prepared tea, coffee, refreshing drinks and delicious homemade-style snacks. Simple ingredients, comforting flavours and affordable prices, served with love.</p>
+          <div class="pt-2 flex flex-wrap items-center gap-4">
+            <a href="#shop" class="inline-flex items-center gap-4 px-7 py-3.5 rounded-full border border-espresso/55 text-[10.5px] font-medium tracking-[0.18em] uppercase text-espresso hover:bg-espresso hover:text-cream transition-all duration-300 group">
+              <span>EXPLORE OUR CAFÉ</span>
+              <span class="transition-transform duration-300 group-hover:translate-x-1">&rarr;</span>
+            </a>
+          </div>
         </div>
 
-        <label class="lg-label" for="lg-pass">Password</label>
-        <div class="lg-field">
-          <i class="bi bi-lock lg-ico"></i>
-          <input id="lg-pass" class="lg-input" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
-          <button type="button" class="lg-eye" id="lg-eye" aria-label="Show or hide password"><i class="bi bi-eye"></i></button>
+        <div class="lg:col-span-7 relative flex items-center justify-center reveal-up visible">
+          <div class="relative w-full max-w-[660px] aspect-[4/3] sm:aspect-[16/11] rounded-2xl overflow-hidden bg-[#EFECE6] flex items-center justify-center shadow-[0_20px_50px_rgba(30,28,26,0.04)]">
+            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=1400&q=85"
+                 alt="Speckled ceramic cup with rich espresso splash and roasted coffee beans"
+                 class="w-full h-full object-cover object-center scale-[1.02] transition-transform duration-1000 hover:scale-105"
+                 onerror="this.src='https://placehold.co/900x650/EFECE6/1E1C1A?text=CAF%C3%88VO+Signature+Pour'" />
+            <div class="absolute inset-0 bg-gradient-to-r from-[#F4F2ED]/50 via-transparent to-[#F4F2ED]/20 pointer-events-none"></div>
+            <div class="absolute inset-0 bg-[#F5F3EE]/15 mix-blend-multiply pointer-events-none"></div>
+            {% comment %} <button onclick="quickAddById('espresso-single')" class="absolute bottom-5 right-5 bg-cream/90 backdrop-blur-md border border-hairline px-4 py-2.5 rounded-full flex items-center gap-3 shadow-sm hover:border-espresso transition group">
+            </button> {% endcomment %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. ZIG-ZAG BANDS 01 / 02 / 03 -->
+  <section id="cafe-story" class="divide-y divide-hairline">
+
+    <div class="bg-cream-taupe/55">
+      <div class="max-w-[1320px] mx-auto px-6 sm:px-10 lg:px-14 py-16 sm:py-24">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-16 items-center">
+          <div class="md:col-span-6 reveal-up">
+            <div class="relative aspect-[4/3] rounded-2xl overflow-hidden bg-[#E5E0D8] shadow-sm group">
+              <img src="https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=1200&q=85" alt="Overhead tulip latte art in ceramic stoneware cup"
+                   class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                   onerror="this.src='https://placehold.co/800x600/EAE6DF/1E1C1A?text=01+Expertly+Brewed'" />
+              <div class="absolute inset-0 bg-[#EAE6DF]/10 pointer-events-none"></div>
+            </div>
+          </div>
+          <div class="md:col-span-6 md:pl-6 lg:pl-12 space-y-5 reveal-up">
+            <div class="font-serif font-light text-5xl sm:text-6xl text-espresso tracking-tight leading-none">01</div>
+            <h2 class="font-serif font-normal text-2xl sm:text-3xl tracking-[0.08em] text-espresso uppercase leading-snug">	Freshly Made<br />with Love</h2>
+            <p class="text-[13.5px] leading-[1.75] text-warmgray max-w-sm">From your favourite cup of tea and coffee to delicious homemade snacks, every order is prepared fresh with care, quality ingredients and a passion for good taste.</p>
+            <div class="pt-2">
+             <button onclick="openDetailModal('brew')" class="inline-flex items-center gap-6 text-[10.5px] font-medium tracking-[0.18em] uppercase text-espresso hover:opacity-70 transition group">
+                {% comment %} <span>DISCOVER MORE</span><span class="transition-transform duration-300 group-hover:translate-x-1.5">&rarr;</span> {% endcomment %}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bg-cream">
+      <div class="max-w-[1320px] mx-auto px-6 sm:px-10 lg:px-14 py-16 sm:py-24">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-16 items-center">
+          <div class="md:col-span-6 order-2 md:order-1 md:pl-8 lg:pl-16 space-y-5 reveal-up">
+            <div class="font-serif font-light text-5xl sm:text-6xl text-espresso tracking-tight leading-none">02</div>
+            <h2 class="font-serif font-normal text-2xl sm:text-3xl tracking-[0.08em] text-espresso uppercase leading-snug">HOMEMADE<br />BITES & DELIGHTS</h2>
+            <p class="text-[13.5px] leading-[1.75] text-warmgray max-w-sm">Enjoy delicious homemade-style snacks, freshly prepared with quality ingredients and comforting flavours. From bread omelettes to Maggi and Pav Bhaji, there's something for everyone.</p>
+            <div class="pt-2">
+              <button onclick="openDetailModal('pastry')" class="inline-flex items-center gap-6 text-[10.5px] font-medium tracking-[0.18em] uppercase text-espresso hover:opacity-70 transition group">
+                {% comment %} <span>DISCOVER MORE</span><span class="transition-transform duration-300 group-hover:translate-x-1.5">&rarr;</span> {% endcomment %}
+              </button>
+            </div>
+          </div>
+          <div class="md:col-span-6 order-1 md:order-2 reveal-up">
+            <div class="relative aspect-[4/3] rounded-2xl overflow-hidden bg-[#E5E0D8] shadow-sm group">
+              <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=1200&q=85" alt="Layered espresso chocolate tiramisu slice on ceramic plate"
+                   class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                   onerror="this.src='https://placehold.co/800x600/F5F3EE/1E1C1A?text=02+Artisanal+Delights'" />
+              <div class="absolute inset-0 bg-[#F5F3EE]/10 pointer-events-none"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="sourcing" class="bg-cream-taupe/45">
+      <div class="max-w-[1320px] mx-auto px-6 sm:px-10 lg:px-14 py-16 sm:py-24">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-16 items-center">
+          <div class="md:col-span-6 reveal-up">
+            <div class="relative aspect-[4/3] rounded-2xl overflow-hidden bg-[#E5E0D8] shadow-sm group">
+              <img src="https://images.unsplash.com/photo-1559525839-b184a4d698c7?auto=format&fit=crop&w=1200&q=85" alt="Artisan wooden bowl overflowing with freshly roasted single-origin coffee beans"
+                   class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                   onerror="this.src='https://placehold.co/800x600/EAE6DF/1E1C1A?text=03+Sourced+With+Intention'" />
+              <div class="absolute inset-0 bg-[#EAE6DF]/10 pointer-events-none"></div>
+            </div>
+          </div>
+          <div class="md:col-span-6 md:pl-6 lg:pl-12 space-y-5 reveal-up">
+            <div class="font-serif font-light text-5xl sm:text-6xl text-espresso tracking-tight leading-none">03</div>
+            <h2 class="font-serif font-normal text-2xl sm:text-3xl tracking-[0.08em] text-espresso uppercase leading-snug">FRESHNESS<br />IN EVERY SERVING</h2>
+            <p class="text-[13.5px] leading-[1.75] text-warmgray max-w-sm">We believe good food starts with simple ingredients and thoughtful preparation. Every cup and every bite is made with care to bring you freshness, quality and homemade taste.</p>
+            <div class="pt-2">
+              <button onclick="openDetailModal('sourcing')" class="inline-flex items-center gap-6 text-[10.5px] font-medium tracking-[0.18em] uppercase text-espresso hover:opacity-70 transition group">
+                {% comment %} <span>DISCOVER MORE</span><span class="transition-transform duration-300 group-hover:translate-x-1.5">&rarr;</span> {% endcomment %}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- 4. CAFÉ MENU & SHOP GRID -->
+  <section id="shop" class="bg-cream py-16 sm:py-24 border-t border-hairline">
+    <div class="max-w-[1320px] mx-auto px-6 sm:px-10 lg:px-14">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12 reveal-up">
+        <div>
+          <p class="text-[10.5px] tracking-[0.22em] uppercase text-warmgray mb-2">FRESH BITES · DELIGHTFUL SIPS</p>
+          <h2 class="font-serif font-normal text-3xl sm:text-4xl tracking-[0.06em] text-espresso uppercase">HOMEMADE BITES & REFRESHING DRINKS</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2" id="category-filters">
+          {% comment %} <button onclick="filterProducts('featured')" data-filter="featured" class="filter-btn active px-4 py-2 rounded-full text-[10.5px] tracking-[0.16em] uppercase border border-espresso bg-espresso text-cream transition">SIGNATURE 4</button>
+          <button onclick="filterProducts('beans')" data-filter="beans" class="filter-btn px-4 py-2 rounded-full text-[10.5px] tracking-[0.16em] uppercase border border-hairline text-warmgray hover:border-espresso hover:text-espresso transition">COFFEE BEANS</button>
+          <button onclick="filterProducts('brews')" data-filter="brews" class="filter-btn px-4 py-2 rounded-full text-[10.5px] tracking-[0.16em] uppercase border border-hairline text-warmgray hover:border-espresso hover:text-espresso transition">CAFÉ BREWS</button>
+          <button onclick="filterProducts('pastries')" data-filter="pastries" class="filter-btn px-4 py-2 rounded-full text-[10.5px] tracking-[0.16em] uppercase border border-hairline text-warmgray hover:border-espresso hover:text-espresso transition">PASTRIES &amp; GEAR</button> {% endcomment %}
+        </div>
+      </div>
+
+      {% comment %}
+        CAFÉ IMAGE GALLERY
+        To use your own photo: change the src="..." of any tile below.
+        To add another photo: copy one whole <div class="gallery-tile"> ... </div> block.
+      {% endcomment %}
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-7">
+
+        <div class="gallery-tile relative aspect-square rounded-xl overflow-hidden bg-cream-card border border-hairline/70 group">
+          <img src="{% static 'images/cafe1.jpg' %}" alt="Café photo 1"
+              class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+              onerror="this.src='https://placehold.co/500x500/ECE8E1/1E1C1A?text=Cafe'" />
+          <div class="absolute inset-0 bg-[#ECE8E1]/10 pointer-events-none"></div>
+        </div>
+
+        <div class="gallery-tile relative aspect-square rounded-xl overflow-hidden bg-cream-card border border-hairline/70 group">
+          <img src="{% static 'images/cafe2.jpg' %}" alt="Café photo 1"
+              class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+              onerror="this.src='https://placehold.co/500x500/ECE8E1/1E1C1A?text=Cafe'" />
+          <div class="absolute inset-0 bg-[#ECE8E1]/10 pointer-events-none"></div>
+        </div>
+
+        <div class="gallery-tile relative aspect-square rounded-xl overflow-hidden bg-cream-card border border-hairline/70 group">
+          <img src="{% static 'images/cafe3.jpg' %}" alt="Café photo 1"
+              class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+              onerror="this.src='https://placehold.co/500x500/ECE8E1/1E1C1A?text=Cafe'" />
+          <div class="absolute inset-0 bg-[#ECE8E1]/10 pointer-events-none"></div>
+        </div>
+
+        <div class="gallery-tile relative aspect-square rounded-xl overflow-hidden bg-cream-card border border-hairline/70 group">
+          <img src="{% static 'images/cafe4.jpg' %}" alt="Café photo 1"
+              class="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+              onerror="this.src='https://placehold.co/500x500/ECE8E1/1E1C1A?text=Cafe'" />
+          <div class="absolute inset-0 bg-[#ECE8E1]/10 pointer-events-none"></div>
+        </div>
+
+      </div>
+    </div>
+  </section> 
+
+  <!-- JOURNAL STRIP -->
+  <section id="journal" class="bg-cream-taupe/35 border-t border-hairline py-14 sm:py-16">
+    <div class="max-w-[1320px] mx-auto px-6 sm:px-10 lg:px-14">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 divide-y md:divide-y-0 md:divide-x divide-hairline">
+        <div class="pt-4 md:pt-0 md:pr-8">
+          <span class="text-[10px] tracking-[0.2em] uppercase text-warmgray">FRESHNESS GUIDE · 01</span>
+          <h3 class="font-serif text-xl text-espresso mt-2 mb-2">Freshly Prepared, Every Time</h3>
+          <p class="text-xs leading-relaxed text-warmgray">We prepare our tea, coffee and snacks fresh to order, bringing you the comforting taste of homemade food with every visit.</p>
+        </div>
+        <div class="pt-6 md:pt-0 md:px-8">
+          <span class="text-[10px] tracking-[0.2em] uppercase text-warmgray">OUR FOOD PROMISE · 02</span>
+          <h3 class="font-serif text-xl text-espresso mt-2 mb-2">Simple Ingredients, Homemade Taste</h3>
+          <p class="text-xs leading-relaxed text-warmgray">Enjoy delicious homemade-style snacks and refreshing drinks, prepared with care using quality ingredients and without unnecessary artificial colours.</p>
+        </div>
+        <div class="pt-6 md:pt-0 md:pl-8 flex flex-col justify-between">
+          <div>
+            <span class="text-[10px] tracking-[0.2em] uppercase text-warmgray">YOUR CAFÉ EXPERIENCE · 03</span>
+            <h3 class="font-serif text-xl text-espresso mt-2 mb-2">Good Food, Happy Moments</h3>
+            <p class="text-xs leading-relaxed text-warmgray">A cosy place to enjoy tea, coffee and tasty snacks with friends and family. Scan our table QR code, order easily and enjoy your time.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FOOTER -->
+  <footer class="bg-cream border-t border-hairline">
+    <div class="max-w-[1320px] mx-auto px-6 sm:px-10 lg:px-14 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-[10px] tracking-[0.18em] uppercase text-warmgray">&copy; 2026 HOME BITE CAFE. ALL RIGHTS RESERVED.</p>
+      <div class="flex items-center space-x-5 text-espresso/80">
+        <a href="#home" aria-label="Instagram" class="hover:text-espresso transition-opacity hover:opacity-70">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+        </a>
+        <a href="#home" aria-label="Facebook" class="hover:text-espresso transition-opacity hover:opacity-70">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"></path></svg>
+        </a>
+        <a href="#home" aria-label="Pinterest" class="hover:text-espresso transition-opacity hover:opacity-70">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M8 20l4-9m-1.5 3.5c.8 1 2 1.5 3.2 1.5 2.5 0 4.3-2 4.3-4.7 0-2.8-2.2-4.8-5.3-4.8-3.3 0-5.7 2.2-5.7 5.2 0 1.4.6 2.6 1.6 3.2"></path></svg>
+        </a>
+        <a href="mailto:vishalkokatnur96@gmail.com" aria-label="Email Us" class="hover:text-espresso transition-opacity hover:opacity-70">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- DISCOVER MORE MODAL -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-espresso/40 backdrop-blur-[2px]">
+    <div class="bg-cream border border-hairline rounded-2xl max-w-lg w-full p-7 sm:p-9 shadow-2xl relative space-y-5">
+      <button onclick="closeDetailModal()" class="absolute top-5 right-5 p-2 rounded-full hover:bg-cream-taupe text-espresso transition" aria-label="Close Modal">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+      <div id="modal-eyebrow" class="text-[10px] tracking-[0.22em] uppercase text-warmgray">01 · BREWING PHILOSOPHY</div>
+      <h3 id="modal-title" class="font-serif text-3xl text-espresso uppercase tracking-[0.06em]">EXPERTLY BREWED</h3>
+      <p id="modal-body" class="text-[13.5px] leading-[1.75] text-warmgray"></p>
+      <div id="modal-specs" class="p-4 rounded-xl bg-cream-taupe/50 border border-hairline grid grid-cols-2 gap-3 text-xs"></div>
+      <div class="pt-2 flex justify-end">
+        <button onclick="closeDetailModal(); document.getElementById('shop').scrollIntoView({behavior:'smooth'});" class="px-6 py-2.5 rounded-full bg-espresso text-cream text-[10.5px] tracking-[0.18em] uppercase hover:bg-espresso-light transition">EXPLORE MENU &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== STAFF LOGIN MODAL (Django) ===================== -->
+  <div id="login-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-espresso/45 backdrop-blur-[2px]" onclick="if(event.target===this)closeLogin()">
+    <div class="bg-cream border border-hairline rounded-2xl max-w-md w-full p-7 sm:p-9 shadow-2xl relative">
+      <button onclick="closeLogin()" class="absolute top-5 right-5 p-2 rounded-full hover:bg-cream-taupe text-espresso transition" aria-label="Close Login">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
+      </button>
+
+      <p class="text-[10px] tracking-[0.22em] uppercase text-warmgray">STAFF ACCESS</p>
+      <h3 class="font-serif font-normal text-3xl sm:text-4xl text-espresso uppercase tracking-[0.06em] mt-1 mb-2">WELCOME BACK</h3>
+      <p class="text-[13px] leading-[1.7] text-warmgray mb-6">Sign in to manage orders, tables and billing.</p>
+
+      {% if form.non_field_errors %}
+      <div role="alert" class="mb-5 px-4 py-2.5 rounded-xl border border-[#E3C2BB] bg-[#F7E9E6] text-[#8A3B2E] text-xs">Wrong username or password.</div>
+      {% endif %}
+
+      <form method="post" action="">{% csrf_token %}
+        <label for="lg-user" class="block text-[10px] font-medium tracking-[0.18em] uppercase text-warmgray mb-1.5">Username</label>
+        <input id="lg-user" name="username" autocomplete="username" placeholder="Enter your username" required
+               class="w-full h-12 px-4 mb-5 rounded-xl bg-cream-studio border border-hairline text-sm text-espresso placeholder:text-warmgray/60 focus:outline-none focus:border-espresso transition" />
+
+        <label for="lg-pass" class="block text-[10px] font-medium tracking-[0.18em] uppercase text-warmgray mb-1.5">Password</label>
+        <div class="relative mb-6">
+          <input id="lg-pass" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required
+                 class="w-full h-12 pl-4 pr-20 rounded-xl bg-cream-studio border border-hairline text-sm text-espresso placeholder:text-warmgray/60 focus:outline-none focus:border-espresso transition" />
+          <button type="button" id="lg-eye" onclick="togglePass()" class="absolute right-2 top-1/2 -translate-y-1/2 px-3 py-1.5 rounded-full text-[10px] tracking-[0.14em] uppercase text-warmgray hover:text-espresso hover:bg-cream-taupe transition">Show</button>
         </div>
 
         <input type="hidden" name="next" value="{{ next }}">
-        <button class="btn btn-cafe lg-btn">Sign in</button>
+        <button type="submit" class="w-full py-3.5 rounded-full bg-espresso text-cream text-[11px] font-medium tracking-[0.2em] uppercase hover:bg-espresso-light transition flex items-center justify-center gap-2 shadow-sm">
+          <span>SIGN IN</span><span>&rarr;</span>
+        </button>
       </form>
 
-      <div class="lg-foot">Need access? Ask the café owner to add you.</div>
+      <p class="mt-5 text-center text-[11px] text-warmgray">Need access? Ask the café owner to add you.</p>
     </div>
-    <div class="lg-copy">© {% now "Y" %} {{ cafe.cafe_name }}</div>
-  </section>
-</div>
+  </div>
 
-<script>
-  // show / hide password
-  document.getElementById('lg-eye').addEventListener('click', function () {
-    var i = document.getElementById('lg-pass');
-    var show = i.type === 'password';
-    i.type = show ? 'text' : 'password';
-    this.innerHTML = show ? '<i class="bi bi-eye-slash"></i>' : '<i class="bi bi-eye"></i>';
-  });
-</script>
-{% endblock %}
+  <!-- ============================ JAVASCRIPT ============================ -->
+  {% verbatim %}
+  <script>
+    const MODAL_CONTENT = {
+      brew: { eyebrow:'01 · EXTRACTION PRECISION', title:'EXPERTLY BREWED',
+        body:'Our baristas calibrate grind particle distribution, water mineral composition, and extraction yield every morning. Whether pulled on our custom pressure-profiled espresso machines or hand-poured through ceramic drippers, every cup expresses natural sweetness without bitterness.',
+        specs:[ {label:'Water Temp',value:'92.5°C – 94.0°C'}, {label:'Espresso Ratio',value:'1 : 2.1 in 29 sec'}, {label:'Water Filtration',value:'Remineralized RO'}, {label:'Milk Steaming',value:'Silky 58°C Microfoam'} ] },
+      pastry: { eyebrow:'02 · IN-HOUSE PATISSERIE', title:'ARTISANAL DELIGHTS',
+        body:'Baked fresh before dawn using cultured European butter, single-estate cacao, and our own Heritage Roast espresso reduction. Each pastry is designed with restrained sweetness to pair harmoniously alongside filter and espresso service.',
+        specs:[ {label:'Bake Schedule',value:'Fresh at 05:30 AM'}, {label:'Signature Pairing',value:'Tiramisu + Dawn Blend'}, {label:'Ingredients',value:'Organic & Locally Milled'}, {label:'Dietary Options',value:'Plant-Based Available'} ] },
+      sourcing: { eyebrow:'03 · DIRECT TRADE & TRACEABILITY', title:'SOURCED WITH INTENTION',
+        body:'We work directly with smallholder growers across Ethiopia, Colombia, and Costa Rica—paying well above commodity pricing to support regenerative shade-grown agriculture and multi-generational farm stewardship.',
+        specs:[ {label:'Traceability',value:'100% Single-Farm Lots'}, {label:'Roast Profile',value:'Small-Batch Loring S15'}, {label:'Harvest Window',value:'Current Crop Only'}, {label:'Packaging',value:'Compostable Valve Bags'} ] }
+    };
+
+    function openDetailModal(key) {
+      const data = MODAL_CONTENT[key]; if (!data) return;
+      document.getElementById('modal-eyebrow').textContent = data.eyebrow;
+      document.getElementById('modal-title').textContent = data.title;
+      document.getElementById('modal-body').textContent = data.body;
+      document.getElementById('modal-specs').innerHTML = data.specs.map(s => `
+        <div><span class="block text-[10px] uppercase tracking-[0.14em] text-warmgray">${s.label}</span><span class="font-medium text-espresso">${s.value}</span></div>`).join('');
+      const m = document.getElementById('detail-modal'); m.classList.remove('hidden'); m.classList.add('flex');
+    }
+    function closeDetailModal() {
+      const m = document.getElementById('detail-modal'); m.classList.add('hidden'); m.classList.remove('flex');
+    }
+
+    /* ---- Staff login modal ---- */
+    function openLogin() {
+      const m = document.getElementById('login-modal');
+      m.classList.remove('hidden'); m.classList.add('flex');
+      setTimeout(() => document.getElementById('lg-user').focus(), 50);
+    }
+    function closeLogin() {
+      const m = document.getElementById('login-modal'); m.classList.add('hidden'); m.classList.remove('flex');
+    }
+    function togglePass() {
+      const i = document.getElementById('lg-pass');
+      const show = i.type === 'password';
+      i.type = show ? 'text' : 'password';
+      document.getElementById('lg-eye').textContent = show ? 'Hide' : 'Show';
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { closeLogin(); closeDetailModal(); }
+    });
+
+    function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal-up').forEach(el => observer.observe(el));
+    });
+  </script>
+  {% endverbatim %}
+
+  {# Re-open the login box automatically after a wrong password, or when a protected page sent the user here #}
+  {% if form.errors or next %}
+  <script>document.addEventListener('DOMContentLoaded', function () { openLogin(); });</script>
+  {% endif %}
+</body>
+</html>

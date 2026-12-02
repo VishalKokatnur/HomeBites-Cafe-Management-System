@@ -5,3 +5,10 @@ __pycache__/
 .env
 db.sqlite3
 node_modules/
+__pycache__/
+*.pyc
+db.sqlite3
+staticfiles/
+backups/
+*.exe
+cafe.zip

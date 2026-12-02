@@ -1,18 +1,24 @@
 {% extends "staff_base.html" %}{% block title %}Dashboard{% endblock %}
 {% block content %}
 <style>
-  .screens-panel{background:var(--cream);border:1px solid #E2D0B0;border-radius:16px;padding:22px 28px;color:var(--dark);display:flex;flex-direction:column;height:calc(100vh - 330px);min-height:360px}
-  .screens-panel .panel-title{font-weight:600;font-size:1.2rem;margin-bottom:18px;color:var(--dark)}
-  .screens-panel .tile-grid{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:12px 40px}
+  .screens-panel{background:var(--surface);border:1px solid var(--border);border-radius:16px;color:var(--text);display:flex;flex-direction:column;overflow:hidden;min-height:360px;height:calc(100vh - 400px)}
+  .screens-panel .panel-title{font-size:.62rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);padding:22px 30px;border-bottom:1px solid var(--border)}
+  .screens-panel .tile-grid{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr}
   .screens-panel .tile-grid > a:last-child:nth-child(odd){grid-column:1 / -1}
-  .screens-panel a.tile{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;background:transparent;border:1px solid transparent;border-radius:12px;padding:10px 12px;color:var(--dark);text-decoration:none;transform:none}
-  .screens-panel a.tile:hover{background:var(--cream2);border-color:#E2D0B0;color:var(--dark);transform:none}
-  .screens-panel a.tile i{font-size:2.2rem;line-height:1;color:var(--brown);margin:0 0 12px 0}
-  .screens-panel a.tile .t{font-weight:700;font-size:1.45rem;color:var(--dark)}
-  .screens-panel a.tile .d{font-size:1rem;color:#7a6657;margin-top:2px}
+  .screens-panel a.tile{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;padding:26px 30px;color:var(--text);text-decoration:none;border-top:1px solid var(--border);transition:background .25s}
+  .screens-panel a.tile:nth-child(-n+2){border-top:0}
+  .screens-panel a.tile:nth-child(even){border-left:1px solid var(--border)}
+  .screens-panel a.tile:hover{background:var(--hover)}
+  .screens-panel a.tile .n{font-family:var(--font-serif);font-weight:300;font-size:3.2rem;line-height:1;letter-spacing:-.01em;color:var(--text);margin-bottom:14px}
+  .screens-panel a.tile .t{font-family:var(--font-serif);font-weight:400;font-size:1.5rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text)}
+  .screens-panel a.tile .d{font-size:.85rem;color:var(--muted);margin-top:6px}
+  .screens-panel a.tile .go{position:absolute;right:30px;bottom:26px;font-size:1.1rem;color:var(--muted);transition:transform .25s,color .25s}
+  .screens-panel a.tile:hover .go{transform:translateX(5px);color:var(--text)}
   @media(max-width:768px){
     .screens-panel{height:auto;min-height:0}
-    .screens-panel .tile-grid{grid-template-columns:1fr;grid-template-rows:none}
+    .screens-panel .tile-grid{grid-template-columns:1fr}
+    .screens-panel a.tile:nth-child(even){border-left:0}
+    .screens-panel a.tile:nth-child(2){border-top:1px solid var(--border)}
   }
 </style>
 
@@ -37,22 +43,26 @@
   <div class="panel-title">Start with these {% if user.role == 'admin' %}4{% else %}3{% endif %} screens</div>
   <div class="tile-grid">
     <a class="tile" href="{% url 'sales:dashboard' %}">
-      <i class="bi bi-grid-1x2"></i>
-      <div class="t">1. Dashboard</div><div class="d">Sales and orders overview</div>
+      <div class="n">01</div>
+      <div class="t">Dashboard</div><div class="d">Sales and orders overview</div>
+      <span class="go">&rarr;</span>
     </a>
     {% if user.role == 'admin' %}
     <a class="tile" href="{% url 'menu:list' %}">
-      <i class="bi bi-fork-knife"></i>
-      <div class="t">2. Menu</div><div class="d">Food and beverage management</div>
+      <div class="n">02</div>
+      <div class="t">Menu</div><div class="d">Food and beverage management</div>
+      <span class="go">&rarr;</span>
     </a>
     {% endif %}
     <a class="tile" href="{% url 'tables:list' %}">
-      <i class="bi bi-qr-code"></i>
-      <div class="t">{% if user.role == 'admin' %}3{% else %}2{% endif %}. QR ordering</div><div class="d">Customer mobile ordering</div>
+      <div class="n">{% if user.role == 'admin' %}03{% else %}02{% endif %}</div>
+      <div class="t">QR ordering</div><div class="d">Customer mobile ordering</div>
+      <span class="go">&rarr;</span>
     </a>
     <a class="tile" href="{% url 'billing:pos' %}">
-      <i class="bi bi-receipt"></i>
-      <div class="t">{% if user.role == 'admin' %}4{% else %}3{% endif %}. Billing</div><div class="d">Payments and bill printing</div>
+      <div class="n">{% if user.role == 'admin' %}04{% else %}03{% endif %}</div>
+      <div class="t">Billing</div><div class="d">Payments and bill printing</div>
+      <span class="go">&rarr;</span>
     </a>
   </div>
 </div>

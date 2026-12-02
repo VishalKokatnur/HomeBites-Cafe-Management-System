@@ -1,53 +1,3 @@
-/* ===== Dark / Light theme layer =====
-   Light mode = your normal look (app.css, unchanged).
-   Dark mode = everything below, switched on from the sidebar button. */
-
-/* sidebar button label: show only one of the two */
-.when-dark{display:none}
-[data-bs-theme=dark] .when-light{display:none}
-[data-bs-theme=dark] .when-dark{display:inline}
-
-/* page, text and Bootstrap's own colours */
-[data-bs-theme=dark]{
-  --bs-body-bg:#18120f;--bs-body-color:#f1e6d8;--bs-border-color:#3a2e26;
-  --bs-secondary-color:#b3a08f;--bs-emphasis-color:#fff;
-}
-[data-bs-theme=dark] body{background:#18120f;color:#f1e6d8}
-[data-bs-theme=dark] .main{background:#18120f}
-[data-bs-theme=dark] .text-muted{color:#b3a08f!important}
-[data-bs-theme=dark] h1,[data-bs-theme=dark] h2,[data-bs-theme=dark] h3,
-[data-bs-theme=dark] h4,[data-bs-theme=dark] h5{color:#f6ece0}
-
-/* sidebar */
-[data-bs-theme=dark] .sidebar{background:#100b09}
-[data-bs-theme=dark] .sidebar a:hover,
-[data-bs-theme=dark] .sidebar a.active{background:#8D6748;color:#fff}
-
-/* buttons */
-[data-bs-theme=dark] .btn-cafe{background:#8D6748;color:#fff}
-[data-bs-theme=dark] .btn-cafe:hover{background:#A27B58;color:#fff}
-[data-bs-theme=dark] .btn-outline-dark{
-  --bs-btn-color:#e8dccd;--bs-btn-border-color:#6a5a4e;
-  --bs-btn-hover-bg:#3a2e26;--bs-btn-hover-color:#fff;--bs-btn-hover-border-color:#8a7666;
-  --bs-btn-active-bg:#8D6748;--bs-btn-active-color:#fff;--bs-btn-active-border-color:#8D6748}
-[data-bs-theme=dark] .nav-pills .nav-link:not(.active){color:#D9B48A!important}
-[data-bs-theme=dark] .text-bg-dark{background-color:#5a4636!important;color:#fff!important}
-
-/* cards and dashboard numbers */
-[data-bs-theme=dark] .card{--bs-card-bg:#241b16;background:#241b16;border-color:#3a2e26;color:#f1e6d8}
-[data-bs-theme=dark] .stat .v{color:#fff}
-
-/* tables */
-[data-bs-theme=dark] .table{--bs-table-bg:transparent;--bs-table-color:#f1e6d8;--bs-table-border-color:#3a2e26}
-[data-bs-theme=dark] .table-light{--bs-table-bg:#2f241d;--bs-table-color:#f1e6d8;--bs-table-border-color:#3a2e26}
-
-/* QR ordering: table tiles */
-[data-bs-theme=dark] .table-tile{color:#f1e6d8}
-[data-bs-theme=dark] .table-tile.free{background:#16301a;border-color:#2E7D32}
-[data-bs-theme=dark] .table-tile.busy{background:#3a1b1b;border-color:#B71C1C}
-[data-bs-theme=dark] .table-tile.billing{background:#3a3010;border-color:#A37F00}
-[data-bs-theme=dark] .table-tile.off{background:#2a2420;border-color:#6a5a4e;color:#9a8c80}
-
 /* dashboard: the four-screen panel */
 [data-bs-theme=dark] .screens-panel{background:#18120f;border-color:#3a2e26;color:#f1e6d8}
 [data-bs-theme=dark] .screens-panel .panel-title{color:#f6ece0}
@@ -56,19 +6,3 @@
 [data-bs-theme=dark] .screens-panel a.tile .d{color:#b3a08f}
 [data-bs-theme=dark] .screens-panel a.tile i{color:#D9B48A}
 [data-bs-theme=dark] .screens-panel a.tile:hover{background:#2f241d;border-color:#3a2e26}
-
-/* printed bill: always black on white, like paper */
-[data-bs-theme=dark] .bill{background:#fff;color:#000}
-[data-bs-theme=dark] .bill td{color:#000}
-@media print{
-  [data-bs-theme=dark] body,[data-bs-theme=dark] .main{background:#fff!important;color:#000!important}
-}
-
-
-/* ---- top-right dark / light button ---- */
-.topbar{display:flex;justify-content:flex-end;margin:-.25rem 0 .5rem}
-.theme-btn{width:42px;height:42px;border-radius:50%;border:1px solid #D9C7A8;background:#fff;color:#6F4E37;font-size:1.15rem;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
-.theme-btn:hover{background:#F6EAD3}
-[data-bs-theme=dark] .theme-btn{background:#241b16;border-color:#6a5a4e;color:#D9B48A}
-[data-bs-theme=dark] .theme-btn:hover{background:#3a2e26}
-@media print{.topbar{display:none}}

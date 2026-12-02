@@ -1,39 +1,49 @@
 {% extends "base.html" %}
 {% block body %}
-{% with app=request.resolver_match.app_name %}
+{% with app=request.resolver_match.app_name url=request.resolver_match.url_name %}
 <div class="layout">
-  <nav class="sidebar">
-    <div class="brand">☕ {{ cafe.cafe_name }}</div>
+  <header class="cv-nav">
+    <div class="cv-nav-inner">
+      <a class="cv-logo" href="{% url 'sales:dashboard' %}">HOME BITE CAFE</a>
 
-    <a href="{% url 'sales:dashboard' %}" class="{% if app == 'sales' or app == 'orders' %}active{% endif %}">
-      <i class="bi bi-speedometer2"></i>Dashboard</a>
-    {% if user.role == 'admin' %}
-    <a href="{% url 'menu:list' %}" class="{% if app == 'menu' %}active{% endif %}">
-      <i class="bi bi-cup-hot"></i>Menu</a>
-    {% endif %}
-    <a href="{% url 'tables:list' %}" class="{% if app == 'tables' %}active{% endif %}">
-      <i class="bi bi-qr-code"></i>QR ordering</a>
-    <a href="{% url 'billing:pos' %}" class="{% if app == 'billing' and request.resolver_match.url_name != 'settings' %}active{% endif %}">
-      <i class="bi bi-receipt"></i>Billing</a>
+      <nav class="cv-links">
+        <a href="{% url 'sales:dashboard' %}" class="{% if app == 'sales' or app == 'orders' %}active{% endif %}">Dashboard</a>
+        {% if user.role == 'admin' %}
+        <a href="{% url 'menu:list' %}" class="{% if app == 'menu' %}active{% endif %}">Menu</a>
+        {% endif %}
+        <a href="{% url 'tables:list' %}" class="{% if app == 'tables' %}active{% endif %}">QR ordering</a>
+        <a href="{% url 'billing:pos' %}" class="{% if app == 'billing' and url != 'settings' %}active{% endif %}">Billing</a>
+      </nav>
 
-    <div class="side-foot">
-      <div class="user">{{ user.username }} · {{ user.get_role_display }}</div>
-      {% if user.role == 'admin' %}
-      <a class="small-link {% if request.resolver_match.url_name == 'settings' %}active{% endif %}" href="{% url 'billing:settings' %}">Settings</a>
-      <a class="small-link {% if request.resolver_match.url_name|slice:':4' == 'user' %}active{% endif %}" href="{% url 'accounts:users' %}">Users</a>
-      {% endif %}
-      <a class="small-link {% if request.resolver_match.url_name == 'password_change' %}active{% endif %}" href="{% url 'accounts:password_change' %}">Change password</a>
-      <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}
-        <button class="btn btn-link small-link text-start text-decoration-none">Logout</button>
-      </form>
+      <div class="cv-right">
+        <button type="button" class="theme-btn" data-theme-toggle title="Switch dark / light mode" aria-label="Switch dark or light mode">
+          <i class="bi bi-moon-stars when-light"></i><i class="bi bi-sun when-dark"></i>
+        </button>
+
+        <div class="dropdown">
+          <button class="cv-user" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <span class="dot"></span><span>{{ user.username }}</span><i class="bi bi-chevron-down" style="font-size:.6rem"></i>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><span class="dropdown-item-text">{{ user.get_role_display }}</span></li>
+            {% if user.role == 'admin' %}
+            <li><a class="dropdown-item {% if url == 'settings' %}active{% endif %}" href="{% url 'billing:settings' %}"><i class="bi bi-sliders me-2"></i>Settings</a></li>
+            <li><a class="dropdown-item {% if url|slice:':4' == 'user' %}active{% endif %}" href="{% url 'accounts:users' %}"><i class="bi bi-people me-2"></i>Users</a></li>
+            {% endif %}
+            <li><a class="dropdown-item {% if url == 'password_change' %}active{% endif %}" href="{% url 'accounts:password_change' %}"><i class="bi bi-key me-2"></i>Change password</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li>
+              <form method="post" action="{% url 'accounts:logout' %}">{% csrf_token %}
+                <button class="dropdown-item"><i class="bi bi-box-arrow-right me-2"></i>Logout</button>
+              </form>
+            </li>
+          </ul>
+        </div>
+      </div>
     </div>
-  </nav>
+  </header>
+
   <main class="main">
-    <div class="topbar">
-      <button type="button" class="theme-btn" data-theme-toggle title="Switch dark / light mode" aria-label="Switch dark or light mode">
-        <i class="bi bi-moon-stars when-light"></i><i class="bi bi-sun when-dark"></i>
-      </button>
-    </div>
     {% for m in messages %}<div class="alert alert-{% if m.tags == 'error' %}danger{% else %}{{ m.tags|default:'info' }}{% endif %}">{{ m }}</div>{% endfor %}
     {% block content %}{% endblock %}
   </main>
